@@ -1,0 +1,11 @@
+node_modules/
+audit/token.txt
+audit/cj.txt
+audit/login-api.json
+audit/register-api.json
+audit/*.css
+audit/gcfi/*.css
+app/gcfi.db
+app/gcfi.db-wal
+app/gcfi.db-shm
+tools/browser/*.tmp
