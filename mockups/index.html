@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCFI — WiFi Zone — Maquettes</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">G</div>
+      <div>
+        <div class="brand-name">GCFI</div>
+        <div class="brand-sub">WiFi Zone · Centrafrique</div>
+      </div>
+    </div>
+
+    <div class="company-select">
+      <div>
+        <small>Entreprise</small>
+        GCFI Bangui
+      </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b9ab8" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Principal</div>
+      <button class="nav-item" data-view="dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Tableau de bord
+      </button>
+      <button class="nav-item" data-view="vente">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.6 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        Vente rapide
+      </button>
+      <button class="nav-item" data-view="ventes">
+        <svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16"/><path d="M8 15v-4m4 4V7m4 8v-6"/></svg>
+        Ventes
+      </button>
+      <button class="nav-item" data-view="tickets">
+        <svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z"/><path d="M12 8v8" stroke-dasharray="2 2"/></svg>
+        Tickets <span class="count">316</span>
+      </button>
+
+      <div class="nav-label">Réseau</div>
+      <button class="nav-item" data-view="routeurs">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="14" width="19" height="6.5" rx="2"/><path d="M6 17.2h.01M9 17.2h.01"/><path d="M7 14V9a5 5 0 0 1 10 0v5"/></svg>
+        Routeurs <span class="count">4</span>
+      </button>
+      <button class="nav-item" data-view="profils">
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h10"/></svg>
+        Profils tarifaires
+      </button>
+
+      <div class="nav-label">Finances</div>
+      <button class="nav-item" data-view="reversements">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><circle cx="17.5" cy="14.5" r="1.2"/></svg>
+        Reversements
+      </button>
+      <button class="nav-item" data-view="rapports">
+        <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        Rapports
+      </button>
+
+      <div class="nav-label">Équipe</div>
+      <button class="nav-item" data-view="revendeurs">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16.5 6.2a3 3 0 0 1 0 5.6M18 20a5.5 5.5 0 0 0-2.2-4.4"/></svg>
+        Revendeurs <span class="count">7</span>
+      </button>
+      <button class="nav-item" data-view="clients">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><circle cx="9" cy="11" r="2"/><path d="M6.5 15.5a3 3 0 0 1 5 0M14 10h4M14 13.5h3"/></svg>
+        Clients & KYC
+      </button>
+      <button class="nav-item" data-view="parametres">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        Paramètres
+      </button>
+
+      <div class="nav-label">Mobile</div>
+      <button class="nav-item" data-view="mobile">
+        <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+        Écrans de l'application
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      GCFI Centrafrique · Bangui<br>Version 0.2 — maquettes
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="view-title">Tableau de bord</h1>
+        <div class="sub" id="view-sub">Lundi 14 décembre 2026 · Bangui</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <input placeholder="Rechercher un ticket, un client…">
+        </div>
+        <button class="icon-btn" title="Notifications">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c9d6ea" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        </button>
+        <div class="avatar">NB</div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ 1. DASHBOARD ============ -->
+      <section class="view on" id="view-dashboard" data-title="Tableau de bord" data-sub="Lundi 14 décembre 2026 · Bangui">
+        <div class="grid g4">
+          <div class="card kpi">
+            <div class="kpi-label">Recettes du jour</div>
+            <div class="kpi-value">78 500 <small>FCFA</small></div>
+            <div class="kpi-foot"><span class="up">▲ 12,4 %</span> vs hier (69 800)</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">Tickets vendus aujourd'hui</div>
+            <div class="kpi-value">78</div>
+            <div class="kpi-foot">dont 31 en ligne · 47 au comptoir</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">Clients connectés</div>
+            <div class="kpi-value">42 <small>/ 60</small></div>
+            <div class="kpi-foot">3 routeurs en ligne sur 4</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">Stock de tickets</div>
+            <div class="kpi-value">316</div>
+            <div class="kpi-foot"><span class="warn" style="color:#fcd34d">2 lots bientôt épuisés</span></div>
+          </div>
+        </div>
+
+        <div class="grid split" style="margin-top:16px">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Recettes <span>14 derniers jours</span></div>
+              <div class="seg">
+                <button class="on">14 j</button>
+                <button>30 j</button>
+                <button>90 j</button>
+              </div>
+            </div>
+            <div class="bars">
+              <div class="bar-wrap"><div class="bar" style="height:42%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:55%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:38%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:64%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:72%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:58%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:80%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:66%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:74%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:61%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:88%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:76%"></div></div>
+              <div class="bar-wrap"><div class="bar peak" style="height:100%"></div></div>
+              <div class="bar-wrap"><div class="bar" style="height:84%"></div></div>
+            </div>
+            <div class="axis">
+              <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span>
+              <span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Routeurs</div>
+              <a href="#" class="muted" style="font-size:12px" data-view="routeurs">Tout voir</a>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div class="strong">Bangui-Centre</div><div class="muted" style="font-size:11.5px">RB4011 · 18 connectés</div></div>
+                <span class="badge ok"><span class="dot"></span>En ligne</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div class="strong">Mpoko</div><div class="muted" style="font-size:11.5px">hAP ac² · 11 connectés</div></div>
+                <span class="badge ok"><span class="dot"></span>En ligne</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div class="strong">PK5</div><div class="muted" style="font-size:11.5px">hEX S · 13 connectés</div></div>
+                <span class="badge ok"><span class="dot"></span>En ligne</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div class="strong">Bimbo</div><div class="muted" style="font-size:11.5px">hAP lite · hors ligne 2 h 14</div></div>
+                <span class="badge bad"><span class="dot"></span>Hors ligne</span>
+              </div>
+            </div>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)" class="muted">
+              Bande passante totale utilisée : <span class="strong" style="color:var(--text)">24,5 Mbps</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <div class="card-title">Dernières ventes</div>
+            <a href="#" class="muted" style="font-size:12px" data-view="ventes">Journal complet</a>
+          </div>
+          <table>
+            <thead><tr><th>Heure</th><th>Référence</th><th>Profil</th><th>Routeur</th><th>Canal</th><th class="num">Montant</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td>14:32</td><td class="mono">VTE-1042</td><td>24 heures</td><td>Bangui-Centre</td><td><span class="badge orange">Orange Money</span></td><td class="num">1 500 F</td><td><span class="badge ok">Payé</span></td></tr>
+              <tr><td>14:21</td><td class="mono">VTE-1041</td><td>3 heures</td><td>Mpoko</td><td><span class="badge">Espèces</span></td><td class="num">500 F</td><td><span class="badge ok">Payé</span></td></tr>
+              <tr><td>14:08</td><td class="mono">VTE-1040</td><td>1 heure</td><td>PK5</td><td><span class="badge blue">Telecel Money</span></td><td class="num">200 F</td><td><span class="badge ok">Payé</span></td></tr>
+              <tr><td>13:55</td><td class="mono">VTE-1039</td><td>24 heures</td><td>Bangui-Centre</td><td><span class="badge">Revendeur</span></td><td class="num">1 500 F</td><td><span class="badge warn">En attente</span></td></tr>
+              <tr><td>13:41</td><td class="mono">VTE-1038</td><td>7 jours</td><td>Bangui-Centre</td><td><span class="badge orange">Orange Money</span></td><td class="num">5 000 F</td><td><span class="badge ok">Payé</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 2. ROUTEURS ============ -->
+      <section class="view" id="view-routeurs" data-title="Routeurs" data-sub="4 équipements · 3 en ligne">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Parc MikroTik</div>
+            <button class="btn btn-primary btn-sm" data-view="router-new">+ Ajouter un routeur</button>
+          </div>
+          <table>
+            <thead><tr><th>Nom</th><th>Modèle</th><th>Adresse VPN</th><th>Sessions</th><th>Charge CPU</th><th>Statut</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="strong">GCFI-Bangui-Centre</div><div class="muted" style="font-size:11.5px">Groupe : Centre-ville</div></td>
+                <td>RB4011iGS+</td><td class="mono">10.8.0.2</td><td>18 / 30</td>
+                <td><div class="progress" style="width:90px"><i style="width:24%"></i></div></td>
+                <td><span class="badge ok"><span class="dot"></span>En ligne</span></td>
+                <td><button class="btn btn-sm">Ouvrir</button></td>
+              </tr>
+              <tr>
+                <td><div class="strong">GCFI-Mpoko</div><div class="muted" style="font-size:11.5px">Groupe : Mpoko</div></td>
+                <td>hAP ac²</td><td class="mono">10.8.0.3</td><td>11 / 20</td>
+                <td><div class="progress" style="width:90px"><i style="width:17%"></i></div></td>
+                <td><span class="badge ok"><span class="dot"></span>En ligne</span></td>
+                <td><button class="btn btn-sm">Ouvrir</button></td>
+              </tr>
+              <tr>
+                <td><div class="strong">GCFI-PK5</div><div class="muted" style="font-size:11.5px">Groupe : PK5</div></td>
+                <td>hEX S</td><td class="mono">10.8.0.4</td><td>13 / 25</td>
+                <td><div class="progress" style="width:90px"><i style="width:31%"></i></div></td>
+                <td><span class="badge ok"><span class="dot"></span>En ligne</span></td>
+                <td><button class="btn btn-sm">Ouvrir</button></td>
+              </tr>
+              <tr>
+                <td><div class="strong">GCFI-Bimbo</div><div class="muted" style="font-size:11.5px">Groupe : Bimbo</div></td>
+                <td>hAP lite</td><td class="mono">10.8.0.5</td><td>—</td>
+                <td><div class="progress" style="width:90px"><i style="width:0%"></i></div></td>
+                <td><span class="badge bad"><span class="dot"></span>Hors ligne</span></td>
+                <td><button class="btn btn-sm">Diagnostic</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid g3" style="margin-top:16px">
+          <div class="card"><div class="kpi-label">Tickets actifs sur les routeurs</div><div class="kpi-value">247</div><div class="kpi-foot">créés par GCFI et par Mikhmon</div></div>
+          <div class="card"><div class="kpi-label">Dernière synchronisation</div><div class="kpi-value" style="font-size:19px">il y a 12 s</div><div class="kpi-foot">toutes les 30 secondes</div></div>
+          <div class="card"><div class="kpi-label">Alerte</div><div class="kpi-value" style="font-size:19px;color:#fcd34d">Bimbo injoignable</div><div class="kpi-foot">tunnel WireGuard interrompu</div></div>
+        </div>
+      </section>
+
+      <!-- ============ 3. NOUVEAU ROUTEUR ============ -->
+      <section class="view" id="view-router-new" data-title="Ajouter un routeur" data-sub="Connexion sécurisée par tunnel WireGuard">
+        <div class="grid split">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Informations de connexion</div></div>
+            <div class="grid g2">
+              <div class="field"><label>Nom du routeur</label><input class="input" value="GCFI-Bimbo"></div>
+              <div class="field"><label>Groupe</label>
+                <select class="input"><option>Centre-ville</option><option>Mpoko</option><option>PK5</option><option selected>Bimbo</option></select>
+              </div>
+              <div class="field"><label>Adresse IP ou nom d'hôte</label><input class="input" value="192.168.88.1"></div>
+              <div class="field"><label>Port API</label><input class="input" value="8728"></div>
+              <div class="field"><label>Utilisateur API</label><input class="input" value="gcfi-api"></div>
+              <div class="field"><label>Mot de passe API</label><input class="input" type="password" value="motdepasse"><div class="hint">Chiffré en base, jamais renvoyé au téléphone.</div></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:18px">
+              <button class="btn btn-primary">Tester la connexion</button>
+              <button class="btn">Enregistrer</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title">Tunnel WireGuard</div><span class="badge ok">Généré</span></div>
+            <div class="field"><label>Clé publique du routeur</label><input class="input mono" value="8Hk2…qLp9" readonly></div>
+            <div class="field" style="margin-top:12px"><label>Adresse VPN attribuée</label><input class="input mono" value="10.8.0.5" readonly></div>
+            <div class="hint" style="margin-top:12px;line-height:1.6">
+              Copiez la configuration dans le routeur (WireGuard → Peers). Le serveur joint alors le routeur même derrière le NAT de l'opérateur, sans ouvrir de port.
+            </div>
+            <button class="btn btn-block" style="margin-top:14px">Copier la configuration</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4. PROFILS ============ -->
+      <section class="view" id="view-profils" data-title="Profils tarifaires" data-sub="Durée, débit et prix des tickets">
+        <div class="grid g4">
+          <div class="card">
+            <div class="badge blue">1 heure</div>
+            <div class="kpi-value" style="margin-top:10px">200 <small>FCFA</small></div>
+            <div class="muted" style="font-size:12px;margin-top:6px">2 Mbps / 2 Mbps · sans quota</div>
+            <div class="muted" style="font-size:11.5px;margin-top:10px">Vendu 42 fois cette semaine</div>
+          </div>
+          <div class="card">
+            <div class="badge blue">3 heures</div>
+            <div class="kpi-value" style="margin-top:10px">500 <small>FCFA</small></div>
+            <div class="muted" style="font-size:12px;margin-top:6px">4 Mbps / 2 Mbps · sans quota</div>
+            <div class="muted" style="font-size:11.5px;margin-top:10px">Vendu 61 fois cette semaine</div>
+          </div>
+          <div class="card" style="border-color:#2b4a86">
+            <div class="badge ok">24 heures · populaire</div>
+            <div class="kpi-value" style="margin-top:10px">1 500 <small>FCFA</small></div>
+            <div class="muted" style="font-size:12px;margin-top:6px">4 Mbps / 4 Mbps · 2 Go</div>
+            <div class="muted" style="font-size:11.5px;margin-top:10px">Vendu 96 fois cette semaine</div>
+          </div>
+          <div class="card">
+            <div class="badge">7 jours</div>
+            <div class="kpi-value" style="margin-top:10px">5 000 <small>FCFA</small></div>
+            <div class="muted" style="font-size:12px;margin-top:6px">8 Mbps / 4 Mbps · 10 Go</div>
+            <div class="muted" style="font-size:11.5px;margin-top:10px">Vendu 9 fois cette semaine</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><div class="card-title">Tous les profils</div><button class="btn btn-primary btn-sm">+ Nouveau profil</button></div>
+          <table>
+            <thead><tr><th>Profil</th><th>Durée</th><th>Débit descendant</th><th>Débit montant</th><th>Quota</th><th class="num">Prix</th><th>Routeurs</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="strong">Pass 1 heure</td><td>60 min</td><td>2 Mbps</td><td>2 Mbps</td><td>—</td><td class="num">200 F</td><td>4</td><td><button class="btn btn-sm">Modifier</button></td></tr>
+              <tr><td class="strong">Pass 3 heures</td><td>180 min</td><td>4 Mbps</td><td>2 Mbps</td><td>—</td><td class="num">500 F</td><td>4</td><td><button class="btn btn-sm">Modifier</button></td></tr>
+              <tr><td class="strong">Pass 24 heures</td><td>1 440 min</td><td>4 Mbps</td><td>4 Mbps</td><td>2 Go</td><td class="num">1 500 F</td><td>4</td><td><button class="btn btn-sm">Modifier</button></td></tr>
+              <tr><td class="strong">Pass 7 jours</td><td>10 080 min</td><td>8 Mbps</td><td>4 Mbps</td><td>10 Go</td><td class="num">5 000 F</td><td>2</td><td><button class="btn btn-sm">Modifier</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 5. TICKETS ============ -->
+      <section class="view" id="view-tickets" data-title="Tickets" data-sub="Lots, codes et stock">
+        <div class="grid split">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Stock par lot</div><span class="badge">316 tickets disponibles</span></div>
+            <table>
+              <thead><tr><th>Lot</th><th>Profil</th><th>Routeur</th><th class="num">Créés</th><th class="num">Restants</th><th>Créé le</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="mono">LOT-2412-A</td><td>24 heures</td><td>Bangui-Centre</td><td class="num">200</td><td class="num">42</td><td>12/12</td><td><button class="btn btn-sm">Imprimer</button></td></tr>
+                <tr><td class="mono">LOT-2412-B</td><td>3 heures</td><td>Mpoko</td><td class="num">200</td><td class="num">118</td><td>12/12</td><td><button class="btn btn-sm">Imprimer</button></td></tr>
+                <tr><td class="mono">LOT-2411-C</td><td>1 heure</td><td>PK5</td><td class="num">300</td><td class="num">96</td><td>08/12</td><td><button class="btn btn-sm">Imprimer</button></td></tr>
+                <tr><td class="mono">LOT-2411-D</td><td>7 jours</td><td>Bangui-Centre</td><td class="num">100</td><td class="num">60</td><td>05/12</td><td><button class="btn btn-sm">Imprimer</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title">Générer un lot</div></div>
+            <div class="field"><label>Profil tarifaire</label>
+              <select class="input"><option>24 heures — 1 500 F</option><option>3 heures — 500 F</option><option>1 heure — 200 F</option><option>7 jours — 5 000 F</option></select>
+            </div>
+            <div class="field" style="margin-top:12px"><label>Quantité</label><input class="input" value="100"></div>
+            <div class="field" style="margin-top:12px"><label>Préfixe des codes</label><input class="input" value="GCFI"></div>
+            <div class="field" style="margin-top:12px"><label>Routeur de destination</label>
+              <select class="input"><option>Bangui-Centre</option><option>Mpoko</option><option>PK5</option></select>
+            </div>
+            <button class="btn btn-primary btn-block" style="margin-top:16px">Créer 100 tickets</button>
+            <div class="hint" style="margin-top:10px">Les codes sont créés sur le routeur et dans le stock. Un code déjà utilisé par Mikhmon est ignoré.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 6. VENTE RAPIDE ============ -->
+      <section class="view" id="view-vente" data-title="Vente rapide" data-sub="Comptoir · moins de 30 secondes">
+        <div class="grid split">
+          <div class="card">
+            <div class="card-head"><div class="card-title">1. Choisir le profil</div><span class="badge blue" id="sale-profile">24 heures</span></div>
+            <div class="grid g2" style="gap:10px">
+              <div class="card" data-profile data-price="200 F" data-label="1 heure" style="cursor:pointer;padding:14px">
+                <div class="strong">1 heure</div><div class="muted">200 FCFA · 2 Mbps</div>
+              </div>
+              <div class="card" data-profile data-price="500 F" data-label="3 heures" style="cursor:pointer;padding:14px">
+                <div class="strong">3 heures</div><div class="muted">500 FCFA · 4 Mbps</div>
+              </div>
+              <div class="card picked" data-profile data-price="1 500 F" data-label="24 heures" style="cursor:pointer;padding:14px;border-color:#2b4a86">
+                <div class="strong">24 heures</div><div class="muted">1 500 FCFA · 4 Mbps</div>
+              </div>
+              <div class="card" data-profile data-price="5 000 F" data-label="7 jours" style="cursor:pointer;padding:14px">
+                <div class="strong">7 jours</div><div class="muted">5 000 FCFA · 8 Mbps</div>
+              </div>
+            </div>
+
+            <div class="section-title">2. Client</div>
+            <div class="grid g2">
+              <div class="field"><label>Numéro de téléphone</label><input class="input" placeholder="+236 72 00 00 00"></div>
+              <div class="field"><label>Routeur</label>
+                <select class="input"><option>Bangui-Centre</option><option>Mpoko</option><option>PK5</option></select>
+              </div>
+            </div>
+
+            <div class="section-title">3. Encaisser</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-ok">Espèces</button>
+              <button class="btn" style="border-color:#7c3f12;color:#fdba74">Orange Money</button>
+              <button class="btn" style="border-color:#1e3a8a;color:#93c5fd">Telecel Money</button>
+            </div>
+            <div class="hint" style="margin-top:12px">Le paiement mobile envoie une demande sur le téléphone du client. Le ticket n'est créé qu'après confirmation de l'opérateur.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title">Récapitulatif</div><span class="badge ok">Prêt</span></div>
+            <div class="kpi-label">Montant à encaisser</div>
+            <div class="kpi-value" style="font-size:34px;margin-top:6px" id="sale-amount">1 500 F</div>
+            <div class="muted" style="margin-top:14px;line-height:1.8">
+              Profil : <span class="strong" style="color:var(--text)" id="sale-amount-profile">24 heures</span><br>
+              Routeur : Bangui-Centre<br>
+              Validité : à partir de la première connexion<br>
+              Caissier : N. Bangui
+            </div>
+            <button class="btn btn-primary btn-block" style="margin-top:20px">Vendre et afficher le code</button>
+            <div class="card" style="margin-top:16px;background:#0b1322;border-style:dashed">
+              <div class="muted" style="font-size:11.5px;text-transform:uppercase;letter-spacing:1px">Aperçu du ticket</div>
+              <div class="mono" style="font-size:22px;letter-spacing:2px;margin-top:10px">GCFI-7X4K-92</div>
+              <div class="muted" style="font-size:12px;margin-top:6px">24 h · 1 500 F · à saisir sur le portail</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 7. VENTES ============ -->
+      <section class="view" id="view-ventes" data-title="Ventes" data-sub="1 240 ventes enregistrées ce mois">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Journal des ventes</div>
+            <div style="display:flex;gap:8px">
+              <div class="seg"><button class="on">Tout</button><button>En ligne</button><button>Comptoir</button><button>Revendeur</button></div>
+              <button class="btn btn-sm">Exporter CSV</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Date</th><th>Référence</th><th>Profil</th><th>Routeur</th><th>Paiement</th><th>Caissier</th><th class="num">Montant</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td>14/12 14:32</td><td class="mono">VTE-1042</td><td>24 heures</td><td>Bangui-Centre</td><td><span class="badge orange">Orange Money</span></td><td>N. Bangui</td><td class="num">1 500 F</td><td><span class="badge ok">Payé</span></td></tr>
+              <tr><td>14/12 14:21</td><td class="mono">VTE-1041</td><td>3 heures</td><td>Mpoko</td><td><span class="badge">Espèces</span></td><td>S. Kette</td><td class="num">500 F</td><td><span class="badge ok">Payé</span></td></tr>
+              <tr><td>14/12 14:08</td><td class="mono">VTE-1040</td><td>1 heure</td><td>PK5</td><td><span class="badge blue">Telecel Money</span></td><td>Revendeur — PK5</td><td class="num">200 F</td><td><span class="badge ok">Payé</span></td></tr>
+              <tr><td>14/12 13:55</td><td class="mono">VTE-1039</td><td>24 heures</td><td>Bangui-Centre</td><td><span class="badge">Revendeur</span></td><td>Revendeur — Mpoko</td><td class="num">1 500 F</td><td><span class="badge warn">En attente</span></td></tr>
+              <tr><td>14/12 13:41</td><td class="mono">VTE-1038</td><td>7 jours</td><td>Bangui-Centre</td><td><span class="badge orange">Orange Money</span></td><td>N. Bangui</td><td class="num">5 000 F</td><td><span class="badge ok">Payé</span></td></tr>
+              <tr><td>14/12 13:12</td><td class="mono">VTE-1037</td><td>3 heures</td><td>PK5</td><td><span class="badge">Espèces</span></td><td>S. Kette</td><td class="num">500 F</td><td><span class="badge bad">Annulé</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid g3" style="margin-top:16px">
+          <div class="card"><div class="kpi-label">Total du jour</div><div class="kpi-value">78 500 <small>F</small></div></div>
+          <div class="card"><div class="kpi-label">Panier moyen</div><div class="kpi-value">1 006 <small>F</small></div></div>
+          <div class="card"><div class="kpi-label">Ventes en attente</div><div class="kpi-value" style="color:#fcd34d">3</div></div>
+        </div>
+      </section>
+
+      <!-- ============ 8. REVERSEMENTS ============ -->
+      <section class="view" id="view-reversements" data-title="Reversements" data-sub="Recettes à retirer vers vos comptes Mobile Money">
+        <div class="grid split">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Demander un retrait</div><span class="badge ok">Disponible : 245 000 F</span></div>
+            <div class="field"><label>Compte de destination</label>
+              <select class="input"><option>Orange Money — 72 12 34 56 (GCFI Telecom)</option><option>Telecel Money — 75 98 76 54 (GCFI Telecom)</option></select>
+            </div>
+            <div class="grid g2" style="margin-top:12px">
+              <div class="field"><label>Montant (FCFA)</label><input class="input" value="150 000"></div>
+              <div class="field"><label>Code de validation</label><input class="input" placeholder="Code à 6 chiffres"></div>
+            </div>
+            <button class="btn btn-primary btn-block" style="margin-top:16px">Envoyer la demande</button>
+            <div class="hint" style="margin-top:10px">Le code de validation est envoyé par SMS au numéro du propriétaire. Délai de versement : 5 à 30 minutes.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title">Soldes</div></div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;justify-content:space-between"><span class="muted">Orange Money</span><span class="strong">152 000 F</span></div>
+              <div style="display:flex;justify-content:space-between"><span class="muted">Telecel Money</span><span class="strong">93 000 F</span></div>
+              <div style="display:flex;justify-content:space-between"><span class="muted">En attente de versement</span><span class="strong" style="color:#fcd34d">50 000 F</span></div>
+              <div style="border-top:1px solid var(--line-soft);padding-top:14px;display:flex;justify-content:space-between">
+                <span class="strong">Total</span><span class="strong">295 000 F</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><div class="card-title">Historique</div></div>
+          <table>
+            <thead><tr><th>Date</th><th>Référence</th><th>Compte</th><th class="num">Montant</th><th>Statut</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>13/12 18:02</td><td class="mono">RET-0087</td><td>Orange Money</td><td class="num">120 000 F</td><td><span class="badge ok">Versé</span></td><td class="muted">reçu OM-2291</td></tr>
+              <tr><td>11/12 09:44</td><td class="mono">RET-0086</td><td>Telecel Money</td><td class="num">75 000 F</td><td><span class="badge ok">Versé</span></td><td class="muted">reçu TC-7741</td></tr>
+              <tr><td>14/12 08:10</td><td class="mono">RET-0088</td><td>Orange Money</td><td class="num">50 000 F</td><td><span class="badge warn">En cours</span></td><td class="muted">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 9. REVENDEURS ============ -->
+      <section class="view" id="view-revendeurs" data-title="Revendeurs" data-sub="7 revendeurs · stock confié et commissions">
+        <div class="card">
+          <div class="card-head"><div class="card-title">Réseau</div><button class="btn btn-primary btn-sm">+ Inviter un revendeur</button></div>
+          <table>
+            <thead><tr><th>Revendeur</th><th>Quartier</th><th class="num">Stock</th><th class="num">Ventes du mois</th><th class="num">Recette</th><th class="num">Commission</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td><div class="strong">Ali M.</div><div class="muted" style="font-size:11.5px">72 44 11 22</div></td><td>PK5</td><td class="num">64</td><td class="num">182</td><td class="num">91 000 F</td><td class="num">9 100 F</td><td><span class="badge ok">Actif</span></td></tr>
+              <tr><td><div class="strong">Sylvie N.</div><div class="muted" style="font-size:11.5px">75 20 33 44</div></td><td>Mpoko</td><td class="num">38</td><td class="num">147</td><td class="num">73 500 F</td><td class="num">7 350 F</td><td><span class="badge ok">Actif</span></td></tr>
+              <tr><td><div class="strong">Jean-Pierre K.</div><div class="muted" style="font-size:11.5px">72 88 77 66</div></td><td>Centre-ville</td><td class="num">12</td><td class="num">96</td><td class="num">48 000 F</td><td class="num">4 800 F</td><td><span class="badge warn">Stock bas</span></td></tr>
+              <tr><td><div class="strong">Fatou D.</div><div class="muted" style="font-size:11.5px">75 66 55 44</div></td><td>Bimbo</td><td class="num">0</td><td class="num">0</td><td class="num">0 F</td><td class="num">0 F</td><td><span class="badge bad">Suspendu</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid g3" style="margin-top:16px">
+          <div class="card"><div class="kpi-label">Ventes via revendeurs (mois)</div><div class="kpi-value">425</div><div class="kpi-foot">42 % des ventes totales</div></div>
+          <div class="card"><div class="kpi-label">Commissions à payer</div><div class="kpi-value">21 250 <small>F</small></div><div class="kpi-foot">règlement le 31/12</div></div>
+          <div class="card"><div class="kpi-label">Stock confié</div><div class="kpi-value">114</div><div class="kpi-foot">3 revendeurs</div></div>
+        </div>
+      </section>
+
+      <!-- ============ 10. CLIENTS & KYC ============ -->
+      <section class="view" id="view-clients" data-title="Clients & KYC" data-sub="Identité des utilisateurs du hotspot">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Dossiers</div>
+            <div class="seg"><button class="on">À vérifier (4)</button><button>Validés</button><button>Refusés</button></div>
+          </div>
+          <table>
+            <thead><tr><th>Numéro</th><th>Nom</th><th>Pièce</th><th>Déposé le</th><th>Sessions</th><th>Statut</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="mono">+236 72 ** ** 41</td><td>Olivier G.</td><td>CNI 2019-4481</td><td>14/12 11:02</td><td>3</td><td><span class="badge warn">À vérifier</span></td><td><button class="btn btn-sm">Examiner</button></td></tr>
+              <tr><td class="mono">+236 75 ** ** 09</td><td>Mariam S.</td><td>Passeport CF7712</td><td>14/12 09:47</td><td>1</td><td><span class="badge warn">À vérifier</span></td><td><button class="btn btn-sm">Examiner</button></td></tr>
+              <tr><td class="mono">+236 72 ** ** 88</td><td>Bertrand Y.</td><td>CNI 2021-1102</td><td>13/12 17:20</td><td>12</td><td><span class="badge ok">Validé</span></td><td><button class="btn btn-sm">Voir</button></td></tr>
+              <tr><td class="mono">+236 75 ** ** 31</td><td>Clarisse M.</td><td>CNI 2018-9930</td><td>12/12 14:05</td><td>0</td><td><span class="badge bad">Refusé</span></td><td><button class="btn btn-sm">Voir</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><div class="card-title">Ce qui est enregistré</div></div>
+          <div class="muted" style="line-height:1.9;font-size:13px">
+            Numéro de téléphone, nom, type et numéro de pièce, photo du document, date de dépôt, décision et auteur de la décision.<br>
+            Aucune donnée bancaire n'est stockée : le paiement passe directement chez l'opérateur.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 11. RAPPORTS ============ -->
+      <section class="view" id="view-rapports" data-title="Rapports" data-sub="Exports comptables et performance">
+        <div class="grid g3">
+          <div class="card">
+            <div class="card-title">Ventes par routeur</div>
+            <div class="muted" style="font-size:12px;margin:6px 0 14px">Mois de décembre, tous canaux</div>
+            <table>
+              <tbody>
+                <tr><td>Bangui-Centre</td><td class="num">812 000 F</td></tr>
+                <tr><td>Mpoko</td><td class="num">486 000 F</td></tr>
+                <tr><td>PK5</td><td class="num">402 000 F</td></tr>
+                <tr><td>Bimbo</td><td class="num">145 000 F</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-title">Par moyen de paiement</div>
+            <div class="muted" style="font-size:12px;margin:6px 0 14px">Part des recettes</div>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Orange Money</span><span class="strong">61 %</span></div><div class="progress"><i style="width:61%"></i></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Espèces</span><span class="strong">24 %</span></div><div class="progress"><i style="width:24%"></i></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Telecel Money</span><span class="strong">15 %</span></div><div class="progress"><i style="width:15%"></i></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Exports</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+              <button class="btn btn-block">Journal des ventes (CSV)</button>
+              <button class="btn btn-block">Rapport mensuel (PDF)</button>
+              <button class="btn btn-block">Reversements (CSV)</button>
+              <button class="btn btn-block">Stock de tickets (CSV)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><div class="card-title">Synthèse du mois</div><span class="badge">Décembre 2026</span></div>
+          <div class="grid g4">
+            <div class="kpi"><div class="kpi-label">Recettes</div><div class="kpi-value">1 845 000 <small>F</small></div></div>
+            <div class="kpi"><div class="kpi-label">Tickets vendus</div><div class="kpi-value">1 240</div></div>
+            <div class="kpi"><div class="kpi-label">Panier moyen</div><div class="kpi-value">1 488 <small>F</small></div></div>
+            <div class="kpi"><div class="kpi-label">Frais opérateurs</div><div class="kpi-value">55 350 <small>F</small></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 12. PARAMÈTRES ============ -->
+      <section class="view" id="view-parametres" data-title="Paramètres" data-sub="Entreprise, compte et sécurité">
+        <div class="grid split">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Entreprise</div></div>
+            <div class="grid g2">
+              <div class="field"><label>Raison sociale</label><input class="input" value="GCFI Telecom SARL"></div>
+              <div class="field"><label>NIF</label><input class="input" value="CF-2024-1187"></div>
+              <div class="field"><label>Téléphone</label><input class="input" value="+236 72 12 34 56"></div>
+              <div class="field"><label>Ville</label><input class="input" value="Bangui"></div>
+            </div>
+            <div class="field" style="margin-top:12px"><label>Devise</label><input class="input" value="FCFA (XAF)" readonly></div>
+            <button class="btn btn-primary" style="margin-top:16px">Enregistrer</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title">Sécurité</div><span class="badge ok">2FA activé</span></div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><div class="strong">Double authentification</div><div class="muted" style="font-size:12px">Obligatoire pour propriétaire et gérant</div></div>
+                <span class="badge ok">Activée</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><div class="strong">Code de validation des retraits</div><div class="muted" style="font-size:12px">Envoyé par SMS</div></div>
+                <span class="badge ok">Activé</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><div class="strong">Sessions mobiles</div><div class="muted" style="font-size:12px">2 appareils connectés</div></div>
+                <button class="btn btn-sm">Révoquer</button>
+              </div>
+            </div>
+            <div class="section-title">Journal d'audit</div>
+            <div class="muted" style="font-size:12px;line-height:1.8">
+              14/12 14:32 — N. Bangui a vendu VTE-1042 (1 500 F)<br>
+              14/12 13:12 — S. Kette a annulé VTE-1037<br>
+              14/12 08:10 — N. Bangui a demandé un retrait de 50 000 F
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 13. MOBILE ============ -->
+      <section class="view" id="view-mobile" data-title="Application mobile" data-sub="Trois écrans clés : tableau de bord, vente, ticket">
+        <div class="phones">
+          <!-- Écran 1 -->
+          <div>
+            <div class="phone"><div class="phone-screen">
+              <div class="p-status"><span>14:32</span><span>4G · 78 %</span></div>
+              <div class="p-head">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div><div style="font-size:11px;color:#7f90b0">GCFI Bangui</div><div style="font-weight:700">Bonjour, Nadia</div></div>
+                  <div class="avatar" style="width:30px;height:30px;font-size:11px">NB</div>
+                </div>
+              </div>
+              <div class="p-body">
+                <div class="card" style="padding:14px;background:linear-gradient(135deg,#132a56,#0d1b33)">
+                  <div class="kpi-label">Recettes du jour</div>
+                  <div style="font-size:26px;font-weight:750;margin-top:4px">78 500 F</div>
+                  <div style="font-size:11px;color:#7ee2a8;margin-top:4px">▲ 12,4 % vs hier</div>
+                </div>
+                <div style="display:flex;gap:10px">
+                  <div class="card" style="flex:1;padding:12px"><div class="kpi-label">Connectés</div><div style="font-size:19px;font-weight:700">42</div></div>
+                  <div class="card" style="flex:1;padding:12px"><div class="kpi-label">Stock</div><div style="font-size:19px;font-weight:700">316</div></div>
+                </div>
+                <button class="btn btn-primary btn-block">Vendre un ticket</button>
+                <div class="card" style="padding:12px">
+                  <div class="kpi-label" style="margin-bottom:8px">Routeurs</div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0"><span>Bangui-Centre</span><span class="badge ok">18</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0"><span>Mpoko</span><span class="badge ok">11</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0"><span>PK5</span><span class="badge ok">13</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0"><span>Bimbo</span><span class="badge bad">Hors ligne</span></div>
+                </div>
+              </div>
+              <div class="p-tabbar"><span class="on">Accueil</span><span>Vendre</span><span>Tickets</span><span>Plus</span></div>
+            </div></div>
+            <div class="phone-caption">Tableau de bord</div>
+          </div>
+
+          <!-- Écran 2 -->
+          <div>
+            <div class="phone"><div class="phone-screen">
+              <div class="p-status"><span>14:33</span><span>4G · 77 %</span></div>
+              <div class="p-head"><div style="font-weight:700;font-size:15px">Vente rapide</div></div>
+              <div class="p-body">
+                <div class="field"><label>Profil</label>
+                  <select class="input" style="padding:9px"><option>24 heures — 1 500 F</option><option>3 heures — 500 F</option></select>
+                </div>
+                <div class="field"><label>Numéro du client</label><input class="input" style="padding:9px" value="+236 72 45 11 80"></div>
+                <div class="card" style="padding:12px;background:#0b1322">
+                  <div style="display:flex;justify-content:space-between;font-size:12px"><span class="muted">À encaisser</span><span class="strong">1 500 F</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span class="muted">Routeur</span><span>Bangui-Centre</span></div>
+                </div>
+                <button class="btn btn-ok btn-block">Espèces</button>
+                <button class="btn btn-block" style="border-color:#7c3f12;color:#fdba74">Orange Money</button>
+                <button class="btn btn-block" style="border-color:#1e3a8a;color:#93c5fd">Telecel Money</button>
+                <div class="hint" style="font-size:10.5px;line-height:1.5">Hors connexion, la vente en espèces est mise en file et synchronisée dès le retour du réseau.</div>
+              </div>
+              <div class="p-tabbar"><span>Accueil</span><span class="on">Vendre</span><span>Tickets</span><span>Plus</span></div>
+            </div></div>
+            <div class="phone-caption">Vente rapide</div>
+          </div>
+
+          <!-- Écran 3 -->
+          <div>
+            <div class="phone"><div class="phone-screen">
+              <div class="p-status"><span>14:33</span><span>4G · 77 %</span></div>
+              <div class="p-head"><div style="font-weight:700;font-size:15px">Ticket créé</div></div>
+              <div class="p-body">
+                <div class="card" style="text-align:center;padding:18px;border-color:#2b4a86">
+                  <div class="badge ok" style="margin-bottom:10px">Payé · Orange Money</div>
+                  <div class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:1px">Code d'accès</div>
+                  <div class="mono" style="font-size:24px;letter-spacing:2px;margin:8px 0">GCFI-7X4K-92</div>
+                  <div class="muted" style="font-size:12px">24 heures · 1 500 F</div>
+                </div>
+                <div class="card" style="padding:12px;font-size:12px;line-height:1.7">
+                  <div style="display:flex;justify-content:space-between"><span class="muted">Client</span><span>+236 72 45 11 80</span></div>
+                  <div style="display:flex;justify-content:space-between"><span class="muted">Routeur</span><span>Bangui-Centre</span></div>
+                  <div style="display:flex;justify-content:space-between"><span class="muted">Référence</span><span class="mono">VTE-1043</span></div>
+                </div>
+                <button class="btn btn-primary btn-block">Imprimer</button>
+                <button class="btn btn-block">Envoyer par SMS</button>
+                <button class="btn btn-block">Nouvelle vente</button>
+              </div>
+              <div class="p-tabbar"><span>Accueil</span><span class="on">Vendre</span><span>Tickets</span><span>Plus</span></div>
+            </div></div>
+            <div class="phone-caption">Ticket créé</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
