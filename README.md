@@ -37,3 +37,15 @@ La devise est **XAF** dans toute l'application (pays `CF` fixé à la création 
 ## Maquettes
 
 Ouvrir `mockups/index.html` dans un navigateur. Le menu de gauche change d'écran ; `mockups/login.html` montre la page de connexion.
+
+## Processus de développement
+
+Tout changement commence par un ticket. Voir `AGENTS.md` et `docs/PROCESS.md`.
+
+```bash
+node scripts/new-ticket.mjs --type feature --title "Multi-entreprise par client"
+```
+
+Les tickets sont dans `docs/tickets/`. Branches : `main` (production), `develop` (intégration), `feature/T-XXXX-slug`.
+
+Chaque commit cite son ticket : `refs T-0007`.

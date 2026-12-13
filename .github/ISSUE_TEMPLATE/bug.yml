@@ -1,0 +1,36 @@
+name: Bug
+description: Comportement incorrect
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      placeholder: |
+        1. Se connecter
+        2. Ouvrir Reversements
+        3. Demander 999 999 F
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true
+  - type: input
+    id: actual
+    attributes:
+      label: Résultat obtenu
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environnement
+      placeholder: Local Windows, Node 26, Chrome
+  - type: input
+    id: ticket
+    attributes:
+      label: Ticket local (T-XXXX)

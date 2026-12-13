@@ -1,0 +1,39 @@
+name: User story
+description: Nouvelle fonctionnalité ou évolution
+title: "[US] "
+labels: ["user-story"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: En tant que…, je veux…, afin de…
+      placeholder: En tant que gérant de hotspot, je veux voir le stock par routeur afin de commander à temps.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Critères d'acceptation
+      description: Format Given/When/Then, une ligne par critère.
+      placeholder: |
+        Given un gérant connecté
+        When il ouvre la page Tickets
+        Then il voit le stock restant par tarif
+    validations:
+      required: true
+  - type: textarea
+    id: out
+    attributes:
+      label: Hors périmètre
+      description: Ce qui ne doit pas être fait.
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact technique
+      description: Modèle de données, API, migration, rupture de compatibilité.
+  - type: input
+    id: ticket
+    attributes:
+      label: Ticket local
+      description: Identifiant créé par scripts/new-ticket.mjs (T-XXXX).
