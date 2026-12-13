@@ -1,0 +1,82 @@
+[
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1",
+    "label": "Xpeed Manage"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/new",
+    "label": "Enregistrer votre entreprise"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/routers",
+    "label": "Routeurs"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/router-device-proxies",
+    "label": "Équipements exposés"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/router-groups",
+    "label": "Groupes de partage"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/router-known-devices",
+    "label": "Mes équipements"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/sales",
+    "label": "Ventes"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/tickets",
+    "label": "Tickets"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/ticket-types",
+    "label": "Tarif Types Tickets"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/ticket-import-batches",
+    "label": "Imports en attente"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/managers",
+    "label": "Comptes de gestion"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/resellers",
+    "label": "Revendeurs"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/users",
+    "label": "Utilisateurs"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/my-tickets",
+    "label": "Mes Demandes Assistances Support 0"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/settings",
+    "label": "Paramètres & Compte"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/payment-provider-configs",
+    "label": "Moyens de Paiement"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/mikrotik-metrics",
+    "label": "Monitoring MikroTik"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/hotspot-sessions",
+    "label": "Monitoring des sessions"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/mikrotik-traffic-logs",
+    "label": "Logs de Traffic (DPI)"
+  },
+  {
+    "href": "https://xpeedmanage.com/gestionspeed/gcfi-telecom-1/hotspot-users",
+    "label": "Clients (KYC)"
+  }
+]

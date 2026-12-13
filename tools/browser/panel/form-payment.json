@@ -1,0 +1,70 @@
+{
+  "title": "Créer Configurations Des Fournisseurs De Paiement",
+  "fields": [
+    {
+      "label": "Portée",
+      "type": "SELECT:select-one",
+      "options": []
+    },
+    {
+      "label": "Provider de Paiement*",
+      "type": "SELECT:select-one",
+      "options": [
+        "Sélectionnez une option",
+        "FedaPay",
+        "Moneroo",
+        "PawaPay",
+        "GetMiPay",
+        "CinetPay",
+        "FeexPay",
+        "NGSER — Gateway Monétique",
+        "Ligdicash"
+      ]
+    },
+    {
+      "label": "Actif",
+      "type": null,
+      "options": null
+    },
+    {
+      "label": "Moyen de paiement par défaut",
+      "type": null,
+      "options": null
+    },
+    {
+      "label": "Clé Secrète (Secret Key)*",
+      "type": "INPUT:password",
+      "options": null
+    },
+    {
+      "label": "Clé Publique (Public Key)",
+      "type": "INPUT:text",
+      "options": null
+    },
+    {
+      "label": "",
+      "type": "INPUT:text",
+      "options": null
+    }
+  ],
+  "tabs": [],
+  "buttons": [
+    "Agrandir la barre latérale",
+    "Réduire la barre latérale",
+    "Installer l'application",
+    "Fermer",
+    "Déconnexion",
+    "Montrer le mot de passe",
+    "Masquer le mot de passe",
+    "Créer",
+    "Créer & Ajouter un autre",
+    "Annuler",
+    "GCFI Telecom",
+    "Réseau & Routeurs",
+    "Ventes & Tickets",
+    "Gestion",
+    "Support Technique",
+    "Configuration",
+    "Conformité & Sécurité"
+  ]
+}
