@@ -49,7 +49,8 @@ const slug = title
   .toLowerCase()
   .replace(/[^a-z0-9]+/g, '-')
   .replace(/^-|-$/g, '')
-  .slice(0, 40);
+  .slice(0, 44)
+  .replace(/-+$/, "");
 
 const branch = opt('branch') || `${TYPES[type].prefix}/${id}-${slug}`;
 const date = new Date().toISOString().slice(0, 10);
