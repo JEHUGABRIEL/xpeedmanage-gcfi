@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html
+    lang="fr"
+    dir="ltr"
+    class="fi min-h-screen"
+>
+    <head>
+        
+
+        <meta charset="utf-8" />
+        <meta name="csrf-token" content="bJ7SCrhRAHlv0Ta927vX1XVfYkBzEAaioOWCuwlU" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        
+        
+        <title>
+            Connexion -  GestionSpeed
+        </title>
+
+        
+
+        <style>
+            [x-cloak=''],
+            [x-cloak='x-cloak'],
+            [x-cloak='1'] {
+                display: none !important;
+            }
+
+            @media (max-width: 1023px) {
+                [x-cloak='-lg'] {
+                    display: none !important;
+                }
+            }
+
+            @media (min-width: 1024px) {
+                [x-cloak='lg'] {
+                    display: none !important;
+                }
+            }
+        </style>
+
+        <link
+            href="https://xpeedmanage.com/css/filament/forms/forms.css?v=3.3.45.0"
+            rel="stylesheet"
+            data-navigate-track
+        />
+                <link
+            href="https://xpeedmanage.com/css/filament/support/support.css?v=3.3.45.0"
+            rel="stylesheet"
+            data-navigate-track
+        />
+    
+<style>
+    :root {
+         --danger-50:255, 241, 242;  --danger-100:255, 228, 230;  --danger-200:254, 205, 211;  --danger-300:253, 164, 175;  --danger-400:251, 113, 133;  --danger-500:244, 63, 94;  --danger-600:225, 29, 72;  --danger-700:190, 18, 60;  --danger-800:159, 18, 57;  --danger-900:136, 19, 55;  --danger-950:76, 5, 25;  --gray-50:248, 250, 252;  --gray-100:241, 245, 249;  --gray-200:226, 232, 240;  --gray-300:203, 213, 225;  --gray-400:148, 163, 184;  --gray-500:100, 116, 139;  --gray-600:71, 85, 105;  --gray-700:51, 65, 85;  --gray-800:30, 41, 59;  --gray-900:15, 23, 42;  --gray-950:2, 6, 23;  --info-50:239, 246, 255;  --info-100:219, 234, 254;  --info-200:191, 219, 254;  --info-300:147, 197, 253;  --info-400:96, 165, 250;  --info-500:59, 130, 246;  --info-600:37, 99, 235;  --info-700:29, 78, 216;  --info-800:30, 64, 175;  --info-900:30, 58, 138;  --info-950:23, 37, 84;  --primary-50:238, 242, 255;  --primary-100:224, 231, 255;  --primary-200:199, 210, 254;  --primary-300:165, 180, 252;  --primary-400:129, 140, 248;  --primary-500:99, 102, 241;  --primary-600:79, 70, 229;  --primary-700:67, 56, 202;  --primary-800:55, 48, 163;  --primary-900:49, 46, 129;  --primary-950:30, 27, 75;  --success-50:236, 253, 245;  --success-100:209, 250, 229;  --success-200:167, 243, 208;  --success-300:110, 231, 183;  --success-400:52, 211, 153;  --success-500:16, 185, 129;  --success-600:5, 150, 105;  --success-700:4, 120, 87;  --success-800:6, 95, 70;  --success-900:6, 78, 59;  --success-950:2, 44, 34;  --warning-50:255, 247, 237;  --warning-100:255, 237, 213;  --warning-200:254, 215, 170;  --warning-300:253, 186, 116;  --warning-400:251, 146, 60;  --warning-500:249, 115, 22;  --warning-600:234, 88, 12;  --warning-700:194, 65, 12;  --warning-800:154, 52, 18;  --warning-900:124, 45, 18;  --warning-950:67, 20, 7;     }
+</style>
+
+        <link
+            href="https://xpeedmanage.com/css/filament/filament/app.css?v=3.3.45.0"
+            rel="stylesheet"
+            data-navigate-track
+        />
+        
+            <link rel="preconnect" href="https://fonts.bunny.net">
+            <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700&display=swap" rel="stylesheet" />
+        
+
+        <style>
+            :root {
+                --font-family: 'Plus Jakarta Sans';
+                --sidebar-width: 20rem;
+                --collapsed-sidebar-width: 4.5rem;
+                --default-theme-mode: dark;
+            }
+        </style>
+
+        
+        
+
+                    <script>
+                const loadDarkMode = () => {
+                    window.theme = localStorage.getItem('theme') ?? 'dark'
+                    if (
+                        window.theme === 'dark' ||
+                        (window.theme === 'system' &&
+                            window.matchMedia('(prefers-color-scheme: dark)')
+                                .matches)
+                    ) {
+                        document.documentElement.classList.add('dark')
+                    }
+                }
+
+                loadDarkMode()
+
+                document.addEventListener('livewire:navigated', loadDarkMode)
+            </script>
+        
+        <style>
+    /* 1. Configuration du fond d'écran "Wahoo" */
+    body, .fi-body {
+        background-color: #0B0F1A !important;
+        background-image: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0B0F1A 70%) !important;
+        background-attachment: fixed;
+        overflow-x: hidden;
+    }
+
+    /* Bulles d'animation */
+    body::before, body::after {
+        content: "";
+        position: fixed;
+        width: 600px; height: 600px;
+        border-radius: 50%;
+        filter: blur(100px);
+        z-index: -1;
+        opacity: 0.3;
+        animation: float 25s infinite alternate ease-in-out;
+        pointer-events: none; /* Important pour pouvoir cliquer en dessous */
+    }
+    body::before { background: #4f46e5; top: -15%; left: -10%; }
+    body::after { background: #7c3aed; bottom: -15%; right: -10%; animation-delay: -12s; }
+
+    @keyframes float {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(3vw, 8vh) scale(1.1); }
+    }
+
+    /* 2. Glassmorphism pour la box de login */
+    .fi-simple-main-ctn {
+        background: rgba(255, 255, 255, 0.03) !important;
+        backdrop-filter: blur(20px) saturate(160%) !important;
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+        border-radius: 1.5rem !important;
+    }
+
+    /* 3. Correction du Logo */
+    .fi-logo {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        height: auto !important;
+        color: white !important; /* Force le blanc même si Filament bug */
+    }
+
+    /* 4. Boutons stylés */
+    .fi-btn-primary {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+        border: none !important;
+        transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+    .fi-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.5) !important;
+    }
+
+    /* 5. IMPORTANT : CACHER LE SWICHER LIGHT/DARK */
+    /* Cela empêche l'utilisateur de casser le design */
+    .fi-theme-switcher, 
+    button[aria-label="Switch to light mode"],
+    button[aria-label="Switch to dark mode"] {
+        display: none !important;
+    }
+
+    /* 6. Inputs plus lisibles sur fond sombre */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    input:-webkit-autofill:active{
+        -webkit-box-shadow: 0 0 0 30px #111827 inset !important;
+        -webkit-text-fill-color: white !important;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+
+    
+</style><link rel="manifest" href="https://xpeedmanage.com/gestionspeed-manifest.json">
+<meta name="theme-color" content="#0F172A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="XpeedManage">
+<link rel="apple-touch-icon" href="https://xpeedmanage.com/pwa/apple-touch-icon.png">
+<script>
+    (function () {
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('https:\/\/xpeedmanage.com\/gestionspeed-sw.js', { scope: '\/gestionspeed' })
+                    .catch(function () { /* sans service worker, le panneau fonctionne comme avant */ });
+            });
+        }
+
+        window.addEventListener('beforeinstallprompt', function (event) {
+            event.preventDefault();
+            window.xmInviteInstallation = event;
+            window.dispatchEvent(new CustomEvent('xm-installation-dispo'));
+        });
+
+        window.addEventListener('appinstalled', function () {
+            window.xmInviteInstallation = null;
+            window.dispatchEvent(new CustomEvent('xm-installation-faite'));
+        });
+    })();
+</script>
+<style>
+    /* 1. Configuration du fond d'écran "Wahoo" */
+    body, .fi-body {
+        background-color: #0B0F1A !important;
+        background-image: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0B0F1A 70%) !important;
+        background-attachment: fixed;
+        overflow-x: hidden;
+    }
+
+    /* Bulles d'animation */
+    body::before, body::after {
+        content: "";
+        position: fixed;
+        width: 600px; height: 600px;
+        border-radius: 50%;
+        filter: blur(100px);
+        z-index: -1;
+        opacity: 0.3;
+        animation: float 25s infinite alternate ease-in-out;
+        pointer-events: none; /* Important pour pouvoir cliquer en dessous */
+    }
+    body::before { background: #4f46e5; top: -15%; left: -10%; }
+    body::after { background: #7c3aed; bottom: -15%; right: -10%; animation-delay: -12s; }
+
+    @keyframes float {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(3vw, 8vh) scale(1.1); }
+    }
+
+    /* 2. Glassmorphism pour la box de login */
+    .fi-simple-main-ctn {
+        background: rgba(255, 255, 255, 0.03) !important;
+        backdrop-filter: blur(20px) saturate(160%) !important;
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+        border-radius: 1.5rem !important;
+    }
+
+    /* 3. Correction du Logo */
+    .fi-logo {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        height: auto !important;
+        color: white !important; /* Force le blanc même si Filament bug */
+    }
+
+    /* 4. Boutons stylés */
+    .fi-btn-primary {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+        border: none !important;
+        transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+    .fi-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.5) !important;
+    }
+
+    /* 5. IMPORTANT : CACHER LE SWICHER LIGHT/DARK */
+    /* Cela empêche l'utilisateur de casser le design */
+    .fi-theme-switcher, 
+    button[aria-label="Switch to light mode"],
+    button[aria-label="Switch to dark mode"] {
+        display: none !important;
+    }
+
+    /* 6. Inputs plus lisibles sur fond sombre */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    input:-webkit-autofill:active{
+        -webkit-box-shadow: 0 0 0 30px #111827 inset !important;
+        -webkit-text-fill-color: white !important;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+
+    
+</style>
+    </head>
+
+    <body
+        class="fi-body fi-panel-gestionspeed min-h-screen bg-gray-50 font-normal text-gray-950 antialiased dark:bg-gray-950 dark:text-white"
+    >
+        
+
+        <div class="fi-simple-layout flex min-h-screen flex-col items-center">
+        
+        <div
+            class="fi-simple-main-ctn flex w-full flex-grow items-center justify-center"
+        >
+            <main
+                class="fi-simple-main my-16 w-full bg-white px-6 py-12 shadow-sm ring-1 ring-gray-950/5 dark:bg-gray-900 dark:ring-white/10 sm:rounded-xl sm:px-12 max-w-lg"
+            >
+                <!DOCTYPE html>
+<html wire:snapshot="{&quot;data&quot;:{&quot;data&quot;:[{&quot;email&quot;:null,&quot;password&quot;:null,&quot;remember&quot;:false},{&quot;s&quot;:&quot;arr&quot;}],&quot;mountedActions&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;mountedActionsArguments&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;mountedActionsData&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;defaultAction&quot;:null,&quot;defaultActionArguments&quot;:null,&quot;componentFileAttachments&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;areFormStateUpdateHooksDisabledForTesting&quot;:false,&quot;mountedFormComponentActions&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;mountedFormComponentActionsArguments&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;mountedFormComponentActionsData&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;mountedFormComponentActionsComponents&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;mountedInfolistActions&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;mountedInfolistActionsData&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;mountedInfolistActionsComponent&quot;:null,&quot;mountedInfolistActionsInfolist&quot;:null},&quot;memo&quot;:{&quot;id&quot;:&quot;71Rg4vzzi2boh33Wv42Q&quot;,&quot;name&quot;:&quot;app.filament.gestionspeed.auth.login&quot;,&quot;path&quot;:&quot;gestionspeed\/login&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;},&quot;checksum&quot;:&quot;cd285ecb90e6751ecaf683a2fb4cd50a67a902e2d945b2ee61de51d26f55cc30&quot;}" wire:effects="{&quot;url&quot;:{&quot;defaultAction&quot;:{&quot;as&quot;:&quot;action&quot;,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null},&quot;defaultActionArguments&quot;:{&quot;as&quot;:&quot;actionArguments&quot;,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null}}}" wire:id="71Rg4vzzi2boh33Wv42Q" lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — XpeedManage</title>
+
+<!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}[wire\:cloak] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ── NEUTRALISE LE WRAPPER FILAMENT ── */
+.fi-simple-layout,
+.fi-simple-main {
+    display: contents !important;
+}
+.fi-simple-main-ctn {
+    all: unset !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+}
+
+.fi-form-actions .fi-btn {
+    width: 100% !important;
+    padding: .9rem 1.5rem !important;
+    font-size: .95rem !important;
+    font-weight: 700 !important;
+    border-radius: .875rem !important;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+@media(max-width:767px){html,body{overflow:auto}}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#060910;color:#fff}
+
+/* ── LAYOUT: form LEFT / brand RIGHT ── */
+.page{display:grid;grid-template-columns:1fr;min-height:100vh}
+@media(min-width:768px){.page{grid-template-columns:1fr 1fr;height:100vh;overflow:hidden}}
+@media(min-width:1100px){.page{grid-template-columns:480px 1fr}}
+@media(min-width:1300px){.page{grid-template-columns:520px 1fr}}
+
+/* ════════════════════════════════
+   FORM PANEL — LEFT
+════════════════════════════════ */
+.fp{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(2rem,6vw,4rem) clamp(1.5rem,5vw,3.5rem);
+  background:#060910;
+  position:relative;z-index:10;
+  overflow-y:auto;
+}
+@media(min-width:768px){.fp{overflow-y:auto;max-height:100vh}}
+
+/* subtle left-panel texture */
+.fp::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 20% 50%,rgba(79,70,229,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-bottom:clamp(2rem,5vh,3.5rem);position:relative}
+.logo-ic{width:2.625rem;height:2.625rem;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:.875rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(99,102,241,.45),0 0 40px rgba(99,102,241,.15);flex-shrink:0}
+.logo-txt{font-size:1.35rem;font-weight:800;letter-spacing:-.04em;color:#fff}
+.logo-txt em{font-style:normal;background:linear-gradient(135deg,#818cf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Headline */
+.form-head{margin-bottom:2.25rem;position:relative}
+.form-title{font-size:clamp(1.6rem,3vw,2rem);font-weight:800;letter-spacing:-.045em;color:#f9fafb;line-height:1.15;margin-bottom:.5rem}
+.form-sub{font-size:.875rem;color:rgba(107,114,128,.85);font-weight:500}
+.form-sub a{color:#818cf8;font-weight:700;text-decoration:none;transition:color .2s}
+.form-sub a:hover{color:#a5b4fc}
+
+/* Floating label inputs */
+.field{position:relative;margin-bottom:1.125rem}
+.fl{
+  position:absolute;left:1rem;top:50%;transform:translateY(-50%);
+  font-size:.875rem;font-weight:500;color:rgba(107,114,128,.75);
+  pointer-events:none;transition:all .2s cubic-bezier(.4,0,.2,1);z-index:2;
+}
+.xi:focus~.fl,.xi:not(:placeholder-shown)~.fl{
+  top:.5rem;transform:translateY(0);
+  font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#818cf8;
+}
+.xi{
+  width:100%;background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(255,255,255,.09);border-radius:.875rem;
+  color:#f9fafb;padding:1.6rem 1rem .5rem;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:500;
+  outline:none;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.xi::placeholder{color:transparent}
+.xi:focus{
+  background:rgba(99,102,241,.05);
+  border-color:rgba(99,102,241,.6);
+  box-shadow:0 0 0 3px rgba(99,102,241,.12);
+}
+.xi:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #060910 inset;-webkit-text-fill-color:#f9fafb}
+.xi.has-suffix{padding-right:3rem}
+.eye{position:absolute;right:.875rem;top:50%;transform:translateY(-50%);z-index:3;background:none;border:none;cursor:pointer;color:rgba(107,114,128,.55);padding:.25rem;transition:color .2s}
+.eye:hover{color:rgba(156,163,175,.9)}
+.ferr{font-size:.72rem;font-weight:500;color:#f87171;margin-top:.35rem;display:flex;align-items:center;gap:.35rem}
+
+/* Forgot row */
+.row-extras{display:flex;align-items:center;justify-content:flex-end;margin-bottom:1.375rem;margin-top:-.25rem}
+.link{font-size:.8rem;font-weight:600;color:#818cf8;text-decoration:none;transition:color .2s}
+.link:hover{color:#a5b4fc}
+
+/* Button */
+.btn{
+  width:100%;background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);
+  border:none;border-radius:.875rem;color:#fff;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.95rem;
+  padding:.9rem 1.5rem;cursor:pointer;
+  box-shadow:0 4px 20px rgba(99,102,241,.4),inset 0 0 0 1px rgba(255,255,255,.08);
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  position:relative;overflow:hidden;
+}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);opacity:0;transition:opacity .25s}
+.btn:hover::after{opacity:1}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(99,102,241,.5),inset 0 0 0 1px rgba(255,255,255,.12)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.spin{width:.95rem;height:.95rem;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* Divider + alt */
+.div{display:flex;align-items:center;gap:.75rem;margin:1.375rem 0}
+.div::before,.div::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.06)}
+.div span{font-size:.7rem;font-weight:700;color:rgba(75,85,99,.8);text-transform:uppercase;letter-spacing:.08em}
+.alt{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;background:rgba(255,255,255,.025);border:1.5px solid rgba(255,255,255,.07);border-radius:.875rem;padding:.8rem;color:rgba(156,163,175,.8);font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .2s}
+.alt:hover{background:rgba(255,255,255,.04);border-color:rgba(99,102,241,.22);color:#e5e7eb}
+
+/* Back home */
+.back{margin-top:1.5rem;text-align:center}
+.back a{font-size:.75rem;color:rgba(75,85,99,.75);text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:.35rem;transition:color .2s}
+.back a:hover{color:rgba(107,114,128,.9)}
+
+/* Entrance animation */
+.fp>*{animation:su .55s ease both}
+.logo{animation-delay:0s}.form-head{animation-delay:.06s}.field:nth-child(1){animation-delay:.1s}.field:nth-child(2){animation-delay:.14s}.row-extras{animation-delay:.17s}.btn{animation-delay:.2s}.div{animation-delay:.23s}.alt{animation-delay:.26s}.back{animation-delay:.29s}
+@keyframes su{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════════════════════════════
+   BRAND PANEL — RIGHT
+════════════════════════════════ */
+.bp{
+  display:none;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#0f1535 0%,#1a1060 40%,#0d1040 70%,#060910 100%);
+}
+@media(min-width:768px){.bp{display:block}}
+
+/* Network canvas */
+#net{position:absolute;inset:0;z-index:1;opacity:.4}
+
+/* Gradient mesh overlay */
+.bp-mesh{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 50% at 60% 30%,rgba(99,102,241,.25) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%,rgba(124,58,237,.2) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 30% at 80% 70%,rgba(236,72,153,.12) 0%,transparent 50%);
+}
+
+/* Floating geometric shapes (à la OVH triangles) */
+.shapes{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tri{
+  position:absolute;
+  width:0;height:0;
+  filter:blur(.5px);
+  animation:triFloat var(--d,8s) ease-in-out infinite var(--delay,0s) alternate;
+}
+@keyframes triFloat{
+  0%{transform:translate(0,0) rotate(var(--r0,0deg)) scale(1)}
+  100%{transform:translate(var(--tx,20px),var(--ty,-30px)) rotate(var(--r1,20deg)) scale(var(--sc,1.05))}
+}
+
+/* Glow orbs behind shapes */
+.gorb{position:absolute;border-radius:50%;filter:blur(80px);z-index:2;animation:gorbF 10s ease-in-out infinite alternate}
+@keyframes gorbF{from{transform:translate(0,0) scale(1)}to{transform:translate(20px,-25px) scale(1.08)}}
+
+/* Brand content */
+.bp-content{
+  position:absolute;inset:0;z-index:10;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(2.5rem,5vw,4rem);
+}
+
+.bp-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.35rem .9rem;border-radius:9999px;
+  background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.25);
+  width:fit-content;margin-bottom:1.75rem;
+}
+.bp-eyebrow-dot{width:.5rem;height:.5rem;border-radius:50%;background:#818cf8;box-shadow:0 0 8px #818cf8;animation:edp 2s ease-in-out infinite}
+@keyframes edp{0%,100%{opacity:1}50%{opacity:.4}}
+.bp-eyebrow span{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a5b4fc}
+
+.bp-title{
+  font-size:clamp(2rem,3.5vw,3.25rem);
+  font-weight:800;line-height:1.1;letter-spacing:-.04em;
+  color:#f9fafb;margin-bottom:1.25rem;
+}
+.bp-title .hl{
+  display:block;
+  background:linear-gradient(135deg,#818cf8 0%,#a78bfa 45%,#f472b6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+.bp-desc{
+  font-size:.95rem;color:rgba(148,163,184,.8);
+  line-height:1.75;max-width:28rem;margin-bottom:2.5rem;
+}
+
+/* Stats row */
+.bp-stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.bstat{display:flex;flex-direction:column}
+.bstat-val{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;color:#f9fafb;line-height:1}
+.bstat-val span{font-size:1rem;color:#818cf8}
+.bstat-lbl{font-size:.7rem;font-weight:600;color:rgba(107,114,128,.8);text-transform:uppercase;letter-spacing:.06em;margin-top:.2rem}
+.bstat-sep{width:1px;background:rgba(255,255,255,.08);align-self:stretch}
+
+/* Partner logos row */
+.bp-partners{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.bpart{
+  font-size:.72rem;font-weight:700;
+  color:rgba(107,114,128,.7);
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.06);
+  padding:.3rem .75rem;border-radius:.5rem;
+  letter-spacing:.02em;
+  transition:color .2s,border-color .2s;
+}
+.bpart:hover{color:rgba(165,180,252,.8);border-color:rgba(99,102,241,.2)}
+
+/* Bottom badge */
+.bp-bottom{
+  position:absolute;bottom:2rem;left:clamp(2.5rem,5vw,4rem);
+  z-index:10;
+  display:flex;align-items:center;gap:.625rem;
+}
+.bp-bottom-dot{
+  width:.5rem;height:.5rem;border-radius:50%;background:#4ade80;
+  box-shadow:0 0 8px #4ade80;
+  animation:bdp 2s ease-in-out infinite;
+}
+@keyframes bdp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+.bp-bottom span{font-size:.72rem;font-weight:600;color:rgba(107,114,128,.7)}
+
+/* ── Responsive mobile ── */
+@media(max-width:767px){
+  .fp{padding:1.75rem 1.25rem;min-height:100vh}
+  .fp>*{animation:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ══════════════════════════════
+       FORM PANEL — GAUCHE
+  ══════════════════════════════ -->
+  <div class="fp">
+
+    <!-- Logo -->
+    <a href="https://xpeedmanage.com" class="logo">
+      <div class="logo-ic">
+        <svg width="19" height="19" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <div class="logo-txt">Xpeed<em>Manage</em></div>
+    </a>
+
+    <!-- Headline -->
+    <div class="form-head">
+      <div class="form-title">Connectez-vous</div>
+      <div class="form-sub">
+        Pas encore de compte ?
+        <!--[if BLOCK]><![endif]-->          <a href="https://xpeedmanage.com/gestionspeed/register">Créer un compte</a>
+        <!--[if ENDBLOCK]><![endif]-->      </div>
+    </div>
+
+    <!-- FORM -->
+   <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <form
+    method="post"
+    x-data="{ isProcessing: false }"
+    x-on:submit="if (isProcessing) $event.preventDefault()"
+    x-on:form-processing-started="isProcessing = true"
+    x-on:form-processing-finished="isProcessing = false"
+    class="fi-form grid gap-y-6" wire:submit="authenticate"
+>
+    <div
+    style="--cols-default: repeat(1, minmax(0, 1fr));" class="grid grid-cols-[--cols-default] fi-fo-component-ctn gap-6" x-data="{}" x-on:form-validation-error.window="if ($event.detail.livewireId !== &#039;71Rg4vzzi2boh33Wv42Q&#039;) {
+                return
+            }
+
+            $nextTick(() =&gt; {
+                let error = $el.querySelector(&#039;[data-validation-error]&#039;)
+
+                if (! error) {
+                    return
+                }
+
+                let elementToExpand = error
+
+                while (elementToExpand) {
+                    elementToExpand.dispatchEvent(new CustomEvent(&#039;expand&#039;))
+
+                    elementToExpand = elementToExpand.parentNode
+                }
+
+                setTimeout(
+                    () =&gt;
+                        error.closest(&#039;[data-field-wrapper]&#039;).scrollIntoView({
+                            behavior: &#039;smooth&#039;,
+                            block: &#039;start&#039;,
+                            inline: &#039;start&#039;,
+                        }),
+                    200,
+                )
+        })"
+>
+    <!--[if BLOCK]><![endif]-->        
+        <div
+    style="--col-span-default: span 1 / span 1;" class="col-[--col-span-default]" wire:key="71Rg4vzzi2boh33Wv42Q.data.email.Filament\Forms\Components\TextInput"
+>
+    <!--[if BLOCK]><![endif]-->                <div
+    data-field-wrapper
+    class="fi-fo-field-wrp"
+>
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    <div
+        class="grid gap-y-2"
+    >
+        <!--[if BLOCK]><![endif]-->            <div
+                class="flex items-center gap-x-3 justify-between "
+            >
+                <!--[if BLOCK]><![endif]-->                    <label
+    class="fi-fo-field-wrp-label inline-flex items-center gap-x-3" for="data.email"
+>
+    
+
+    <span class="text-sm font-medium leading-6 text-gray-950 dark:text-white">
+        
+        Adresse e-mail<!--[if BLOCK]><![endif]--><sup class="text-danger-600 dark:text-danger-400 font-medium">*</sup>
+        <!--[if ENDBLOCK]><![endif]-->    </span>
+
+    
+</label>
+                <!--[if ENDBLOCK]><![endif]-->
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->            </div>
+        <!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]-->            <div
+                class="grid auto-cols-fr gap-y-2"
+            >
+                <div
+        class="fi-input-wrp flex rounded-lg shadow-sm ring-1 transition duration-75 bg-white dark:bg-white/5 [&amp;:not(:has(.fi-ac-action:focus))]:focus-within:ring-2 ring-gray-950/10 dark:ring-white/20 [&amp;:not(:has(.fi-ac-action:focus))]:focus-within:ring-primary-600 dark:[&amp;:not(:has(.fi-ac-action:focus))]:focus-within:ring-primary-500 fi-fo-text-input overflow-hidden"
+>
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    <div
+                class="fi-input-wrp-input min-w-0 flex-1"
+    >
+        <input
+    class="fi-input block w-full border-none py-1.5 text-base text-gray-950 transition duration-75 placeholder:text-gray-400 focus:ring-0 disabled:text-gray-500 disabled:[-webkit-text-fill-color:theme(colors.gray.500)] disabled:placeholder:[-webkit-text-fill-color:theme(colors.gray.400)] dark:text-white dark:placeholder:text-gray-500 dark:disabled:text-gray-400 dark:disabled:[-webkit-text-fill-color:theme(colors.gray.400)] dark:disabled:placeholder:[-webkit-text-fill-color:theme(colors.gray.500)] sm:text-sm sm:leading-6 bg-white/0 ps-3 pe-3" autocomplete="on" autofocus="autofocus" id="data.email" required="required" type="email" wire:model="data.email" tabindex="1"
+/>
+    </div>
+
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></div>
+
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->            </div>
+        <!--[if ENDBLOCK]><![endif]-->    </div>
+</div>
+
+            <!--[if ENDBLOCK]><![endif]-->
+</div>
+            
+        <div
+    style="--col-span-default: span 1 / span 1;" class="col-[--col-span-default]" wire:key="71Rg4vzzi2boh33Wv42Q.data.password.Filament\Forms\Components\TextInput"
+>
+    <!--[if BLOCK]><![endif]-->                <div
+    data-field-wrapper
+    class="fi-fo-field-wrp"
+>
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    <div
+        class="grid gap-y-2"
+    >
+        <!--[if BLOCK]><![endif]-->            <div
+                class="flex items-center gap-x-3 justify-between "
+            >
+                <!--[if BLOCK]><![endif]-->                    <label
+    class="fi-fo-field-wrp-label inline-flex items-center gap-x-3" for="data.password"
+>
+    
+
+    <span class="text-sm font-medium leading-6 text-gray-950 dark:text-white">
+        
+        Mot de passe<!--[if BLOCK]><![endif]--><sup class="text-danger-600 dark:text-danger-400 font-medium">*</sup>
+        <!--[if ENDBLOCK]><![endif]-->    </span>
+
+    
+</label>
+                <!--[if ENDBLOCK]><![endif]-->
+                <!--[if BLOCK]><![endif]-->                    <div
+    class="fi-fo-field-wrp-hint flex items-center gap-x-3 text-sm"
+>
+    <!--[if BLOCK]><![endif]-->        <span
+            class="fi-fo-field-wrp-hint-label text-gray-500 dark:text-gray-400 fi-color-gray"
+            style="--c-400:var(--gray-400);--c-600:var(--gray-600);"
+        >
+            <a
+        href="https://xpeedmanage.com/gestionspeed/password-reset/request"
+                                class="fi-link group/link relative inline-flex items-center justify-center outline-none fi-size-md fi-link-size-md gap-1.5 fi-color-custom fi-color-primary" tabindex="3"
+    >
+        
+        <span class="font-semibold text-sm text-custom-600 dark:text-custom-400 group-hover/link:underline group-focus-visible/link:underline" style="--c-400:var(--primary-400);--c-600:var(--primary-600);">
+            Mot de passe oublié ?
+        </span>
+
+        
+            </a>
+        </span>
+    <!--[if ENDBLOCK]><![endif]-->
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></div>
+                <!--[if ENDBLOCK]><![endif]-->            </div>
+        <!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]-->            <div
+                class="grid auto-cols-fr gap-y-2"
+            >
+                <div
+        class="fi-input-wrp flex rounded-lg shadow-sm ring-1 transition duration-75 bg-white dark:bg-white/5 [&amp;:not(:has(.fi-ac-action:focus))]:focus-within:ring-2 ring-gray-950/10 dark:ring-white/20 [&amp;:not(:has(.fi-ac-action:focus))]:focus-within:ring-primary-600 dark:[&amp;:not(:has(.fi-ac-action:focus))]:focus-within:ring-primary-500 fi-fo-text-input overflow-hidden" x-data="{ isPasswordRevealed: false }"
+>
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    <div
+                class="fi-input-wrp-input min-w-0 flex-1"
+    >
+        <input
+    class="fi-input block w-full border-none py-1.5 text-base text-gray-950 transition duration-75 placeholder:text-gray-400 focus:ring-0 disabled:text-gray-500 disabled:[-webkit-text-fill-color:theme(colors.gray.500)] disabled:placeholder:[-webkit-text-fill-color:theme(colors.gray.400)] dark:text-white dark:placeholder:text-gray-500 dark:disabled:text-gray-400 dark:disabled:[-webkit-text-fill-color:theme(colors.gray.400)] dark:disabled:placeholder:[-webkit-text-fill-color:theme(colors.gray.500)] sm:text-sm sm:leading-6 bg-white/0 ps-3 pe-3 [&amp;::-ms-reveal]:hidden" autocomplete="current-password" id="data.password" required="required" wire:model="data.password" x-bind:type="isPasswordRevealed ? 'text' : 'password'" tabindex="2"
+/>
+    </div>
+
+    <!--[if BLOCK]><![endif]-->        <div
+            class="fi-input-wrp-suffix flex items-center gap-x-3 pe-3 border-s border-gray-200 ps-3 dark:border-white/10"
+        >
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+            <!--[if BLOCK]><![endif]-->                <div class="flex items-center gap-3">
+                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]-->    <button
+                                style="--c-300:var(--gray-300);--c-400:var(--gray-400);--c-500:var(--gray-500);--c-600:var(--gray-600);" class="fi-icon-btn relative flex items-center justify-center rounded-lg outline-none transition duration-75 focus-visible:ring-2 -m-1.5 h-8 w-8 text-gray-400 hover:text-gray-500 focus-visible:ring-primary-600 dark:text-gray-500 dark:hover:text-gray-400 dark:focus-visible:ring-primary-500 fi-color-gray fi-ac-action fi-ac-icon-btn-action" title="Montrer le mot de passe" type="button" wire:loading.attr="disabled" x-on:click="isPasswordRevealed = true" x-show="! isPasswordRevealed"
+    >
+        <!--[if BLOCK]><![endif]-->            <span class="sr-only">
+                Montrer le mot de passe
+            </span>
+        <!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]-->    <svg class="fi-icon-btn-icon h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
+  <path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 0 1 0-1.186A10.004 10.004 0 0 1 10 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0 1 10 17c-4.257 0-7.893-2.66-9.336-6.41ZM14 10a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" clip-rule="evenodd"/>
+</svg><!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </button>
+<!--[if ENDBLOCK]><![endif]-->
+                                            <!--[if BLOCK]><![endif]-->    <button
+                                style="--c-300:var(--gray-300);--c-400:var(--gray-400);--c-500:var(--gray-500);--c-600:var(--gray-600);" class="fi-icon-btn relative flex items-center justify-center rounded-lg outline-none transition duration-75 focus-visible:ring-2 -m-1.5 h-8 w-8 text-gray-400 hover:text-gray-500 focus-visible:ring-primary-600 dark:text-gray-500 dark:hover:text-gray-400 dark:focus-visible:ring-primary-500 fi-color-gray fi-ac-action fi-ac-icon-btn-action" title="Masquer le mot de passe" type="button" wire:loading.attr="disabled" x-on:click="isPasswordRevealed = false" x-cloak="x-cloak" x-show="isPasswordRevealed"
+    >
+        <!--[if BLOCK]><![endif]-->            <span class="sr-only">
+                Masquer le mot de passe
+            </span>
+        <!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]-->    <svg class="fi-icon-btn-icon h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M3.28 2.22a.75.75 0 0 0-1.06 1.06l14.5 14.5a.75.75 0 1 0 1.06-1.06l-1.745-1.745a10.029 10.029 0 0 0 3.3-4.38 1.651 1.651 0 0 0 0-1.185A10.004 10.004 0 0 0 9.999 3a9.956 9.956 0 0 0-4.744 1.194L3.28 2.22ZM7.752 6.69l1.092 1.092a2.5 2.5 0 0 1 3.374 3.373l1.091 1.092a4 4 0 0 0-5.557-5.557Z" clip-rule="evenodd"/>
+  <path d="m10.748 13.93 2.523 2.523a9.987 9.987 0 0 1-3.27.547c-4.258 0-7.894-2.66-9.337-6.41a1.651 1.651 0 0 1 0-1.186A10.007 10.007 0 0 1 2.839 6.02L6.07 9.252a4 4 0 0 0 4.678 4.678Z"/>
+</svg><!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </button>
+<!--[if ENDBLOCK]><![endif]-->
+                    <!--[if ENDBLOCK]><![endif]-->                </div>
+            <!--[if ENDBLOCK]><![endif]-->        </div>
+    <!--[if ENDBLOCK]><![endif]--></div>
+
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->            </div>
+        <!--[if ENDBLOCK]><![endif]-->    </div>
+</div>
+
+            <!--[if ENDBLOCK]><![endif]-->
+</div>
+            
+        <div
+    style="--col-span-default: span 1 / span 1;" class="col-[--col-span-default]" wire:key="71Rg4vzzi2boh33Wv42Q.data.remember.Filament\Forms\Components\Checkbox"
+>
+    <!--[if BLOCK]><![endif]-->                <div
+    data-field-wrapper
+    class="fi-fo-field-wrp"
+>
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    <div
+        class="grid gap-y-2"
+    >
+        <!--[if BLOCK]><![endif]-->            <div
+                class="flex items-center gap-x-3 justify-between "
+            >
+                <!--[if BLOCK]><![endif]-->                    <label
+    class="fi-fo-field-wrp-label inline-flex items-center gap-x-3" for="data.remember"
+>
+    <input
+    type="checkbox"
+        class="fi-checkbox-input rounded border-none bg-white shadow-sm ring-1 transition duration-75 checked:ring-0 focus:ring-2 focus:ring-offset-0 disabled:pointer-events-none disabled:bg-gray-50 disabled:text-gray-50 disabled:checked:bg-gray-400 disabled:checked:text-gray-400 dark:bg-white/5 dark:disabled:bg-transparent dark:disabled:checked:bg-gray-600 text-primary-600 ring-gray-950/10 focus:ring-primary-600 checked:focus:ring-primary-500/50 dark:text-primary-500 dark:ring-white/20 dark:checked:bg-primary-500 dark:focus:ring-primary-500 dark:checked:focus:ring-primary-400/50 dark:disabled:ring-white/10" id="data.remember" wire:loading.attr="disabled" wire:model="data.remember"
+/>
+
+    <span class="text-sm font-medium leading-6 text-gray-950 dark:text-white">
+        
+        Se souvenir de moi<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </span>
+
+    
+</label>
+                <!--[if ENDBLOCK]><![endif]-->
+                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->            </div>
+        <!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </div>
+</div>
+
+            <!--[if ENDBLOCK]><![endif]-->
+</div>
+    <!--[if ENDBLOCK]><![endif]-->
+</div>
+
+            <!--[if BLOCK]><![endif]-->    <div
+                class="fi-form-actions"
+    >
+        <!--[if BLOCK]><![endif]-->    <div
+        class="fi-ac gap-3 grid grid-cols-[repeat(auto-fit,minmax(0,1fr))]"
+    >
+        <!--[if BLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+<button
+                            x-data="{
+            form: null,
+            isProcessing: false,
+            processingMessage: null,
+        }"
+        x-init="
+            form = $el.closest('form')
+
+            form?.addEventListener('form-processing-started', (event) => {
+                isProcessing = true
+                processingMessage = event.detail.message
+            })
+
+            form?.addEventListener('form-processing-finished', () => {
+                isProcessing = false
+            })
+        "
+        x-bind:class="{ 'enabled:opacity-70 enabled:cursor-wait': isProcessing }"
+        style="--c-400:var(--primary-400);--c-500:var(--primary-500);--c-600:var(--primary-600);" class="fi-btn relative grid-flow-col items-center justify-center font-semibold outline-none transition duration-75 focus-visible:ring-2 rounded-lg fi-color-custom fi-btn-color-primary fi-color-primary fi-size-md fi-btn-size-md gap-1.5 px-3 py-2 text-sm inline-grid shadow-sm bg-custom-600 text-white hover:bg-custom-500 focus-visible:ring-custom-500/50 dark:bg-custom-500 dark:hover:bg-custom-400 dark:focus-visible:ring-custom-400/50 fi-ac-action fi-ac-btn-action" type="submit" wire:loading.attr="disabled" x-bind:disabled="isProcessing"
+>
+    <!--[if BLOCK]><![endif]-->        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]-->            <svg
+    fill="none"
+    viewBox="0 0 24 24"
+    xmlns="http://www.w3.org/2000/svg"
+    class="animate-spin fi-btn-icon transition duration-75 h-5 w-5 text-white" wire:loading.delay.default="" wire:target="authenticate"
+>
+    <path
+        clip-rule="evenodd"
+        d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+        fill-rule="evenodd"
+        fill="currentColor"
+        opacity="0.2"
+    ></path>
+    <path
+        d="M2 12C2 6.47715 6.47715 2 12 2V5C8.13401 5 5 8.13401 5 12H2Z"
+        fill="currentColor"
+    ></path>
+</svg>
+        <!--[if ENDBLOCK]><![endif]-->
+        <!--[if BLOCK]><![endif]-->            <svg
+    fill="none"
+    viewBox="0 0 24 24"
+    xmlns="http://www.w3.org/2000/svg"
+    class="animate-spin fi-btn-icon transition duration-75 h-5 w-5 text-white" x-cloak="x-cloak" x-show="isProcessing"
+>
+    <path
+        clip-rule="evenodd"
+        d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+        fill-rule="evenodd"
+        fill="currentColor"
+        opacity="0.2"
+    ></path>
+    <path
+        d="M2 12C2 6.47715 6.47715 2 12 2V5C8.13401 5 5 8.13401 5 12H2Z"
+        fill="currentColor"
+    ></path>
+</svg>
+        <!--[if ENDBLOCK]><![endif]-->    <!--[if ENDBLOCK]><![endif]-->
+    <span
+                    x-show="! isProcessing"
+                class="fi-btn-label"
+    >
+        Connexion
+    </span>
+
+    <!--[if BLOCK]><![endif]-->        <span
+            x-cloak
+            x-show="isProcessing"
+            x-text="processingMessage"
+            class="fi-btn-label"
+        ></span>
+    <!--[if ENDBLOCK]><![endif]-->
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></button>
+
+            <!--[if ENDBLOCK]><![endif]-->        <!--[if ENDBLOCK]><![endif]-->    </div>
+<!--[if ENDBLOCK]><![endif]-->    </div>
+<!--[if ENDBLOCK]><![endif]-->
+</form>
+
+    <!--[if BLOCK]><![endif]-->    <div class="div"><span>ou</span></div>
+    <a href="https://xpeedmanage.com/gestionspeed/register" class="alt">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+      Créer un compte gratuitement
+    </a>
+    <!--[if ENDBLOCK]><![endif]-->
+    <div class="back">
+      <a href="https://xpeedmanage.com">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Retour à la page d'accueil
+      </a>
+    </div>
+
+  </div><!-- /fp -->
+
+  <!-- ══════════════════════════════
+       BRAND PANEL — DROITE
+  ══════════════════════════════ -->
+  <div class="bp">
+    <canvas id="net"></canvas>
+    <div class="bp-mesh"></div>
+
+    <!-- Glowing orbs -->
+    <div class="gorb" style="width:500px;height:500px;top:-10%;right:-10%;background:radial-gradient(circle,rgba(99,102,241,.3) 0%,transparent 65%);animation-delay:0s"></div>
+    <div class="gorb" style="width:400px;height:400px;bottom:-10%;left:10%;background:radial-gradient(circle,rgba(124,58,237,.22) 0%,transparent 65%);animation-delay:-5s"></div>
+    <div class="gorb" style="width:250px;height:250px;top:40%;right:5%;background:radial-gradient(circle,rgba(236,72,153,.15) 0%,transparent 65%);animation-delay:-2.5s"></div>
+
+    <!-- Geometric floating shapes -->
+    <div class="shapes" id="shapes-container"></div>
+
+    <!-- Brand content -->
+    <div class="bp-content">
+      <div class="bp-eyebrow">
+        <div class="bp-eyebrow-dot"></div>
+        <span>La révolution WiFi Afrique</span>
+      </div>
+
+      <h2 class="bp-title">
+        Gérez votre empire WiFi
+        <span class="hl">sans lever le petit doigt.</span>
+      </h2>
+
+      <p class="bp-desc">
+        Automatisez la vente de tickets, encaissez via Mobile Money et surveillez tous vos routeurs MikroTik depuis une interface unifiée.
+      </p>
+
+      <div class="bp-stats">
+        <div class="bstat">
+          <div class="bstat-val">20<span>+</span></div>
+          <div class="bstat-lbl">Pays couverts</div>
+        </div>
+        <div class="bstat-sep"></div>
+        <div class="bstat">
+          <div class="bstat-val">100<span>%</span></div>
+          <div class="bstat-lbl">Uptime garanti</div>
+        </div>
+        <div class="bstat-sep"></div>
+        <div class="bstat">
+          <div class="bstat-val">∞</div>
+          <div class="bstat-lbl">Routeurs supportés</div>
+        </div>
+      </div>
+
+      <div class="bp-partners">
+        <!--[if BLOCK]><![endif]-->          <span class="bpart">MTN MoMo</span>
+                  <span class="bpart">Moov Money</span>
+                  <span class="bpart">FedaPay</span>
+                  <span class="bpart">CinetPay</span>
+                  <span class="bpart">Wave</span>
+                  <span class="bpart">MikroTik</span>
+        <!--[if ENDBLOCK]><![endif]-->      </div>
+    </div>
+
+    <div class="bp-bottom">
+      <div class="bp-bottom-dot"></div>
+      <span>© 2026 XpeedManage — Cotonou, Bénin</span>
+    </div>
+
+  </div><!-- /bp -->
+</div><!-- /page -->
+
+
+<script src="/livewire/livewire.min.js?id=f084fdfb"   data-csrf="bJ7SCrhRAHlv0Ta927vX1XVfYkBzEAaioOWCuwlU" data-update-uri="/livewire/update" data-navigate-once="true"></script>
+
+<script>
+/* ── Geometric floating shapes ── */
+(function(){
+  const c=document.getElementById('shapes-container');
+  const shapes=[
+    {type:'tri',size:80,x:'75%',y:'15%',color:'rgba(99,102,241,.35)',d:'7s',delay:'0s',r0:'0deg',r1:'25deg',tx:'30px',ty:'-40px',sc:'1.1'},
+    {type:'tri',size:55,x:'85%',y:'60%',color:'rgba(168,85,247,.28)',d:'9s',delay:'-3s',r0:'180deg',r1:'210deg',tx:'-20px',ty:'30px',sc:'0.9'},
+    {type:'tri',size:100,x:'60%',y:'75%',color:'rgba(74,222,128,.18)',d:'11s',delay:'-6s',r0:'45deg',r1:'75deg',tx:'25px',ty:'-20px',sc:'1.08'},
+    {type:'tri',size:40,x:'50%',y:'10%',color:'rgba(236,72,153,.22)',d:'8s',delay:'-1.5s',r0:'90deg',r1:'120deg',tx:'-15px',ty:'25px',sc:'1.05'},
+    {type:'hex',size:60,x:'20%',y:'80%',color:'rgba(99,102,241,.18)',d:'12s',delay:'-4s',r0:'0deg',r1:'30deg',tx:'20px',ty:'-15px',sc:'0.95'},
+    {type:'hex',size:35,x:'70%',y:'40%',color:'rgba(168,85,247,.2)',d:'10s',delay:'-7s',r0:'20deg',r1:'50deg',tx:'-10px',ty:'20px',sc:'1.05'},
+    {type:'diamond',size:45,x:'30%',y:'20%',color:'rgba(129,140,248,.22)',d:'9s',delay:'-2s',r0:'45deg',r1:'75deg',tx:'15px',ty:'-25px',sc:'1.1'},
+    {type:'tri',size:65,x:'88%',y:'30%',color:'rgba(79,70,229,.25)',d:'13s',delay:'-5s',r0:'270deg',r1:'300deg',tx:'-25px',ty:'20px',sc:'0.92'},
+  ];
+
+  shapes.forEach(s=>{
+    const el=document.createElement('div');
+    el.style.cssText=`
+      position:absolute;left:${s.x};top:${s.y};z-index:3;
+      --d:${s.d};--delay:${s.delay};
+      --r0:${s.r0};--r1:${s.r1};--tx:${s.tx};--ty:${s.ty};--sc:${s.sc};
+      animation:triFloat ${s.d} ease-in-out infinite ${s.delay} alternate;
+      transform:rotate(${s.r0});
+    `;
+    if(s.type==='tri'){
+      const sz=s.size;
+      el.style.width='0';el.style.height='0';
+      el.style.borderLeft=`${sz*.5}px solid transparent`;
+      el.style.borderRight=`${sz*.5}px solid transparent`;
+      el.style.borderBottom=`${sz*.866}px solid ${s.color}`;
+      el.style.filter='drop-shadow(0 0 12px '+s.color+')';
+    } else if(s.type==='hex'){
+      el.style.width=s.size+'px';el.style.height=s.size+'px';
+      el.style.background=s.color;
+      el.style.clipPath='polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)';
+      el.style.filter='drop-shadow(0 0 10px '+s.color+')';
+    } else {
+      el.style.width=s.size+'px';el.style.height=s.size+'px';
+      el.style.background=s.color;
+      el.style.clipPath='polygon(50% 0%,100% 50%,50% 100%,0% 50%)';
+      el.style.filter='drop-shadow(0 0 10px '+s.color+')';
+    }
+    c.appendChild(el);
+  });
+})();
+
+/* ── Network canvas ── */
+(function(){
+  const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+  let W,H,nodes=[];
+  const N=50,CD=155,SP=.38;
+  function rsz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+  rsz();window.addEventListener('resize',rsz);
+  for(let i=0;i<N;i++)nodes.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,vx:(Math.random()-.5)*SP,vy:(Math.random()-.5)*SP,r:Math.random()*1.8+.6,p:Math.random()*Math.PI*2});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+      const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<CD){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle=`rgba(99,102,241,${(1-d/CD)*.55})`;ctx.lineWidth=.55;ctx.stroke()}
+    }
+    nodes.forEach(n=>{
+      n.p+=.022;const g=Math.sin(n.p)*.5+.5;
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r*(1+g*.35),0,Math.PI*2);
+      ctx.fillStyle=`rgba(129,140,248,${.45+g*.4})`;ctx.fill();
+      n.x+=n.vx;n.y+=n.vy;
+      if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+function tpw(id,btn){const i=document.getElementById(id),s=i.type==='text';i.type=s?'password':'text';btn.style.color=s?'rgba(107,114,128,.55)':'rgba(156,163,175,.9)'}
+</script>
+</body>
+</html>
+            </main>
+        </div>
+
+        
+    </div>
+
+        <div wire:snapshot="{&quot;data&quot;:{&quot;isFilamentNotificationsComponent&quot;:true,&quot;notifications&quot;:[[],{&quot;class&quot;:&quot;Filament\\Notifications\\Collection&quot;,&quot;s&quot;:&quot;wrbl&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;lZza6zlMlw9ZT4vofxvX&quot;,&quot;name&quot;:&quot;filament.livewire.notifications&quot;,&quot;path&quot;:&quot;gestionspeed\/login&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;fr&quot;},&quot;checksum&quot;:&quot;946ced9166355f12cc3df9a25c73fb230ba3fccc00aea09f51de5696c228702d&quot;}" wire:effects="{&quot;listeners&quot;:[&quot;notificationsSent&quot;,&quot;notificationSent&quot;,&quot;notificationClosed&quot;]}" wire:id="lZza6zlMlw9ZT4vofxvX">
+    <div
+        class="fi-no pointer-events-none fixed inset-4 z-50 mx-auto flex gap-3 items-end flex-col-reverse justify-end"
+        role="status"
+    >
+        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </div>
+
+    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></div>
+
+        
+
+        <script>
+        window.filamentData = []    </script>
+
+            
+            <script
+                src="https://xpeedmanage.com/js/filament/notifications/notifications.js?v=3.3.45.0"
+                
+                
+                
+                
+                
+                
+            ></script>
+        
+                
+            <script
+                src="https://xpeedmanage.com/js/filament/support/support.js?v=3.3.45.0"
+                
+                
+                
+                
+                
+                
+            ></script>
+        
+                
+            <script
+                src="https://xpeedmanage.com/js/filament/filament/echo.js?v=3.3.45.0"
+                
+                
+                
+                
+                
+                
+            ></script>
+        
+                
+            <script
+                src="https://xpeedmanage.com/js/filament/filament/app.js?v=3.3.45.0"
+                
+                
+                
+                
+                
+                
+            ></script>
+        
+    
+<style>
+    :root {
+            }
+</style>
+
+        
+                    <script>
+                loadDarkMode()
+            </script>
+        
+        
+        
+
+        
+    </body>
+</html>

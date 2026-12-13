@@ -1,0 +1,9 @@
+{
+  "name": "gcfi-browser-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pilote Chrome pour tester le panel XpeedManage",
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

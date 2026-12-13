@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XpeedManage — Gestion hotspot MikroTik & vente de tickets WiFi</title>
+
+    
+    <meta name="description" content="Vendez vos tickets WiFi automatiquement : encaissement Mobile Money, gestion multi-routeurs MikroTik, VPN intégré et suivi des revenus en temps réel.">
+    <link rel="canonical" href="https://xpeedmanage.com">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="XpeedManage">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content="https://xpeedmanage.com">
+    <meta property="og:title" content="XpeedManage — Automatisez votre business WiFi">
+    <meta property="og:description" content="Vendez vos tickets WiFi automatiquement : encaissement Mobile Money, gestion multi-routeurs MikroTik, VPN intégré et suivi des revenus en temps réel.">
+    <meta property="og:image" content="https://xpeedmanage.com/images/dashboard-preview.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="XpeedManage — Automatisez votre business WiFi">
+    <meta name="twitter:description" content="Vendez vos tickets WiFi automatiquement : encaissement Mobile Money, gestion multi-routeurs MikroTik, VPN intégré et suivi des revenus en temps réel.">
+    <meta name="twitter:image" content="https://xpeedmanage.com/images/dashboard-preview.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* Débordement horizontal sur mobile.
+           `overflow-x` n'était posé que sur <body> ; tant que <html> reste
+           `visible`, rien n'est coupé et Chrome Android élargit le viewport de
+           mise en page pour absorber le dépassement (mesuré : 501px de large sur
+           un écran de 412px). Le <nav class="fixed w-full"> suivait cette largeur
+           et poussait le bouton du menu hors de l'écran — il fallait faire défiler
+           la page pour l'atteindre. Le dépassement vient des décors : les .blob de
+           500px translatés d'un tiers, et le halo `w-64 right-0 -translate-x-…`
+           de la section d'accueil.
+
+           `clip` plutôt que `hidden` : il coupe sans créer de conteneur de
+           défilement, donc le `scroll-smooth` de <html> et les ancres #features /
+           #pricing continuent de fonctionner. La déclaration `hidden` qui précède
+           sert de repli pour Safari < 16, qui ignore `clip`. */
+        html {
+            max-width: 100%;
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        /* Glassmorphism Premium */
+        .glass { 
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-strong {
+            background: rgba(11, 15, 26, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Animations d'arrière-plan */
+        .blob {
+            position: absolute;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: move 10s infinite alternate;
+        }
+        @keyframes move {
+            from { transform: translate(0, 0); }
+            to { transform: translate(20px, -20px); }
+        }
+
+        /* Animation Pipeline Argent */
+        .cash-flow-line {
+            stroke-dasharray: 10;
+            animation: dash 1s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -20; }
+        }
+
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body x-data="app()" class="bg-[#0B0F1A] text-white overflow-x-hidden antialiased selection:bg-indigo-500 selection:text-white relative">
+
+    <div class="blob bg-indigo-600 w-[500px] h-[500px] rounded-full top-0 left-0 -translate-x-1/3 -translate-y-1/3"></div>
+    <div class="blob bg-purple-600 w-[500px] h-[500px] rounded-full bottom-0 right-0 translate-x-1/3 translate-y-1/3"></div>
+    <div class="blob bg-pink-600 w-64 h-64 rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+
+    <nav x-data="{ open: false, atTop: true }" 
+         @scroll.window="atTop = (window.pageYOffset > 20) ? false : true"
+         :class="{ 'py-2': !atTop, 'py-4': atTop }"
+         class="fixed w-full z-50 top-0 left-0 transition-all duration-300 px-4 md:px-6">
+        
+        <div :class="{ 'glass-strong rounded-full': !atTop, 'glass rounded-2xl': atTop }" 
+             class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center relative transition-all duration-300">
+            
+            <a href="#" class="text-2xl font-extrabold tracking-tighter flex items-center gap-2 z-50">
+                <div class="w-9 h-9 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <span>Xpeed<span class="text-indigo-400">Manage</span></span>
+            </a>
+
+            <div class="hidden md:flex gap-8 font-medium text-sm text-gray-300 items-center">
+                <a href="#home" class="hover:text-white transition hover:scale-105" x-text="t.nav_home[lang]">Accueil</a>
+                <a href="#features" class="hover:text-white transition hover:scale-105" x-text="t.nav_features[lang]">Fonctionnalités</a>
+                
+                                    <a href="#mobile" class="hover:text-white transition hover:scale-105" x-text="t.nav_mobile[lang]">Application</a>
+                                <a href="#payments" class="hover:text-white transition hover:scale-105" x-text="t.nav_payments[lang]">Paiements</a>
+                <a href="#pricing" class="hover:text-white transition hover:scale-105" x-text="t.nav_pricing[lang]">Tarifs</a>
+            </div>
+
+            <div class="hidden md:flex gap-4 items-center">
+                <button @click="toggleLang()" class="flex items-center gap-1 text-xs font-bold bg-white/5 px-2 py-1 rounded border border-white/10 hover:bg-white/10 transition">
+                    <span :class="lang === 'fr' ? 'text-white' : 'text-gray-500'">FR</span>
+                    <span class="text-gray-600">|</span>
+                    <span :class="lang === 'en' ? 'text-white' : 'text-gray-500'">EN</span>
+                </button>
+
+                <div class="h-4 w-px bg-white/20 mx-1"></div>
+
+                <a href="/gestionspeed/login" class="text-sm font-semibold text-gray-300 hover:text-white transition" x-text="t.nav_login[lang]">Connexion</a>
+                <a href="/gestionspeed/register" class="bg-indigo-600 px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-500 transition shadow-lg shadow-indigo-500/20 transform hover:-translate-y-0.5" x-text="t.nav_start[lang]">Commencer</a>
+            </div>
+
+            <button @click="open = !open" class="md:hidden text-gray-300 hover:text-white focus:outline-none z-50">
+                <svg x-show="!open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <svg x-show="open" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <div x-show="open" x-cloak 
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-5"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="absolute top-20 left-4 right-4 p-4 glass-strong rounded-2xl flex flex-col gap-4 md:hidden text-center border border-white/10 shadow-2xl z-40">
+            <a @click="open = false" href="#home" class="py-2 hover:text-indigo-400" x-text="t.nav_home[lang]">Accueil</a>
+            <a @click="open = false" href="#features" class="py-2 hover:text-indigo-400" x-text="t.nav_features[lang]">Fonctionnalités</a>
+                            <a @click="open = false" href="#mobile" class="py-2 hover:text-indigo-400" x-text="t.nav_mobile[lang]">Application</a>
+                        <a @click="open = false" href="#payments" class="py-2 hover:text-indigo-400" x-text="t.nav_payments[lang]">Paiements</a>
+            <a @click="open = false" href="#pricing" class="py-2 hover:text-indigo-400" x-text="t.nav_pricing[lang]">Tarifs</a>
+            
+            <div class="flex justify-center py-2">
+                <button @click="toggleLang()" class="flex items-center gap-2 text-sm font-bold bg-white/5 px-4 py-2 rounded-full border border-white/10">
+                    <span x-text="lang === 'fr' ? 'Français' : 'English'">Français</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+            </div>
+
+            <div class="h-px bg-white/10 w-full my-1"></div>
+            <a href="/gestionspeed/login" class="py-2" x-text="t.nav_login[lang]">Connexion</a>
+            <a href="/gestionspeed/register" class="bg-indigo-600 py-3 rounded-xl font-bold shadow-lg shadow-indigo-500/20" x-text="t.nav_register[lang]">S'inscrire</a>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-28 sm:pt-32 md:pt-40 pb-20 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-indigo-500/30 mb-8 animate-fade-in-up">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <span class="text-indigo-200 text-xs md:text-sm font-bold tracking-wider" x-text="t.hero_badge[lang]">Lancez-vous dès maintenant</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold leading-tight mb-6 tracking-tight">
+                <span x-text="t.hero_title_1[lang]">Gérez votre Empire WiFi</span> <br class="hidden md:block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400" x-text="t.hero_title_gradient[lang]">sans lever le petit doigt.</span>
+            </h1>
+            
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" x-text="t.hero_sub[lang]">Automatisez la vente de tickets, encaissez par Mobile Money et surveillez vos MikroTik depuis votre canapé.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-4 px-4 mb-16">
+                <a href="#pricing" class="bg-white text-[#0B0F1A] px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-200 transition transform hover:-translate-y-1 shadow-xl shadow-white/10" x-text="t.cta_primary[lang]">Essayer Gratuitement</a>
+                <a href="#features" class="glass px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/5 transition flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span x-text="t.cta_secondary[lang]">Voir la Démo</span>
+                </a>
+            </div>
+
+            <div class="mb-12">
+                <p class="text-sm text-gray-500 uppercase tracking-widest font-semibold mb-6" x-text="t.trusted_by[lang]">Compatible avec</p>
+                <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 md:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                    <span class="text-base sm:text-lg md:text-xl font-bold text-white">MTN Mobile Money</span>
+                    <span class="text-base sm:text-lg md:text-xl font-bold text-white">Moov Money</span>
+                    <span class="text-base sm:text-lg md:text-xl font-bold text-white">FedaPay</span>
+                    <span class="text-base sm:text-lg md:text-xl font-bold text-white">CinetPay</span>
+                     <span class="text-base sm:text-lg md:text-xl font-bold text-white">Wave Money</span>
+                      <span class="text-base sm:text-lg md:text-xl font-bold text-white">Moneroo</span>
+                    <span class="text-base sm:text-lg md:text-xl font-bold text-white">MikroTik</span>
+                </div>
+            </div>
+            
+            <!-- 
+            <div class="mx-auto max-w-6xl glass p-2 rounded-3xl border border-white/10 shadow-2xl shadow-indigo-900/40 transform rotate-1 hover:rotate-0 transition duration-700 group">
+                <div class="bg-[#0f1422] rounded-2xl overflow-hidden aspect-video relative">
+                    <img src="https://xpeedmanage.com/images/dashboard-preview.png" 
+                        onerror="this.src='https://placehold.co/1200x800/0f1422/6366f1?text=XpeedManage+Dashboard+V2'"
+                        alt="Interface XpeedManage" 
+                        class="object-cover w-full h-full opacity-90 group-hover:opacity-100 transition duration-500 hover:scale-105 transform">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F1A] via-transparent to-transparent opacity-40"></div>
+                </div>
+            </div>
+            -->
+
+        </div>
+    </section>
+
+    <section id="payments" class="py-24 relative overflow-hidden bg-[#080b14]">
+        <div id="globe-container" class="absolute inset-0 z-0 opacity-60"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0B0F1A] via-transparent to-[#0B0F1A] z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        <span x-text="t.pay_title[lang]">Encaissez partout en Afrique.</span> <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">Mobile Money & Cards.</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed" x-text="t.pay_desc[lang]">Ne perdez plus de clients faute de monnaie. Intégrez Mobile Money et cartes bancaires instantanément.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4">
+                            <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center text-yellow-500">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm md:text-base leading-snug">Airtel , Celtiis Cash, Djamo, Free Money,  MTN, Moov Money , M-Pesa Kenya, T-MONEY,  Orange Money, & Wave</h4>
+                                <p class="text-sm text-gray-400" x-text="t.pay_momo[lang]">Paiement direct via USSD/App</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-500">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Visa & MasterCard</h4>
+                                <p class="text-sm text-gray-400" x-text="t.pay_card[lang]">Pour vos clients internationaux</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                     <!--- Liste Pays  ---> 
+
+                   <div class="mt-8">
+                    <p class="text-sm font-medium text-gray-100 mb-3">
+                    <span x-text="t.pay_dispo[lang]">Plus de 20+ Pays disponibles.</span> <br>
+                    </p>
+
+                    <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-100">
+                        
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Benin
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Burkina Faso
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Cameroon
+                        </span>
+
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> République Centrafricaine
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Congo Brazzaville
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Côte d’Ivoire
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> DR Congo
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Ghana
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Guinea
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Guinea-Bissau
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Kenya
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Lesotho
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Malawi
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Mali
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Niger
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Nigeria
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Rwanda
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Senegal
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Sierra Leone
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> South Africa
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Tanzania
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Uganda
+                        </span>
+
+                        <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-none md:animate-pulse"></span> Zambia
+                        </span>
+                    
+                    </div>
+                    </div>
+
+                </div>
+                <!--- Paiement  --->        
+                <div class="relative h-auto lg:h-[400px] flex justify-center items-center">
+                    <div class="absolute w-64 h-64 bg-indigo-600 rounded-full blur-[100px] opacity-20"></div>
+                    
+                    <div class="relative w-full max-w-md flex flex-col gap-4 lg:block">
+                        <div class="glass-strong p-6 rounded-2xl border border-white/10 static lg:absolute top-0 right-0 transform-none lg:translate-x-4 lg:animate-[float_4s_ease-in-out_infinite]">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="text-xs text-gray-400">Transaction</span>
+                                <span class="text-green-400 font-bold">+ 500 FCFA</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-yellow-400 flex items-center justify-center text-black font-bold text-xs">M</div>
+                                <div>
+                                    <div class="text-sm font-bold">Moov Money</div>
+                                    <div class="text-xs text-gray-500">Il y a 2 min</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-strong p-6 rounded-2xl border border-white/10 static lg:absolute bottom-0 left-0 transform-none lg:-translate-x-4 lg:animate-[float_5s_ease-in-out_infinite_1s]">
+                             <div class="flex justify-between items-start mb-4">
+                                <span class="text-xs text-gray-400">Transaction</span>
+                                <span class="text-green-400 font-bold">+ 200 FCFA</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-400 flex items-center justify-center text-white font-bold text-xs">M</div>
+                                <div>
+                                    <div class="text-sm font-bold">MTN Mobile Money</div>
+                                    <div class="text-xs text-gray-500">À l'instant</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-[#0B0F1A]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4" x-text="t.tech_title[lang]">Puissance Technique</h2>
+                <p class="text-gray-400 text-lg" x-text="t.tech_desc[lang]">Monitoring temps réel, logs détaillés et graphiques de performance.</p>
+            </div>
+
+            <div class="glass-strong border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="bg-[#0f1422] px-4 py-3 border-b border-white/5 flex items-center gap-4">
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="bg-black/30 px-3 py-1 rounded text-xs font-mono text-gray-500 flex-1 text-center">admin@xpeedmanage:~ / logs</div>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-0">
+                    <div class="hidden md:block col-span-2 bg-[#0d111c] border-r border-white/5 p-4 space-y-4">
+                        <div class="h-2 w-20 bg-white/10 rounded"></div>
+                        <div class="h-2 w-16 bg-white/10 rounded"></div>
+                        <div class="h-2 w-24 bg-white/10 rounded"></div>
+                        <div class="mt-8 space-y-2">
+                            <div class="h-8 w-full bg-indigo-500/10 border border-indigo-500/20 rounded"></div>
+                            <div class="h-8 w-full bg-transparent rounded"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-10 p-6 md:p-8 bg-[#0B0F1A]">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-[#131826] p-4 rounded-xl border border-white/5">
+                                <div class="text-xs text-gray-500 uppercase mb-2">Active Sessions</div>
+                                <div class="text-3xl font-mono text-indigo-400" x-data="{ count: 0 }" x-init="setInterval(() => count = Math.floor(Math.random() * (145 - 130) + 130), 2000)" x-text="count">142</div>
+                            </div>
+                             <div class="bg-[#131826] p-4 rounded-xl border border-white/5">
+                                <div class="text-xs text-gray-500 uppercase mb-2">Network Traffic</div>
+                                <div class="text-3xl font-mono text-green-400">24.5 Mbps</div>
+                            </div>
+                             <div class="bg-[#131826] p-4 rounded-xl border border-white/5">
+                                <div class="text-xs text-gray-500 uppercase mb-2">Revenue Today</div>
+                                <div class="text-3xl font-mono text-white">12,500 F</div>
+                            </div>
+                        </div>
+
+                        <div class="h-40 flex items-end justify-between gap-2 opacity-80">
+                            <div class="w-full bg-indigo-900/40 rounded-t h-[40%] hover:bg-indigo-500/50 transition duration-300 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs opacity-0 group-hover:opacity-100">10h</div></div>
+                            <div class="w-full bg-indigo-900/40 rounded-t h-[65%] hover:bg-indigo-500/50 transition duration-300 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs opacity-0 group-hover:opacity-100">11h</div></div>
+                            <div class="w-full bg-indigo-900/40 rounded-t h-[50%] hover:bg-indigo-500/50 transition duration-300 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs opacity-0 group-hover:opacity-100">12h</div></div>
+                            <div class="w-full bg-indigo-900/40 rounded-t h-[80%] hover:bg-indigo-500/50 transition duration-300 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs opacity-0 group-hover:opacity-100">13h</div></div>
+                            <div class="w-full bg-indigo-900/40 rounded-t h-[60%] hover:bg-indigo-500/50 transition duration-300 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs opacity-0 group-hover:opacity-100">14h</div></div>
+                            <div class="w-full bg-indigo-900/40 rounded-t h-[90%] hover:bg-indigo-500/50 transition duration-300 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs opacity-0 group-hover:opacity-100">15h</div></div>
+                            <div class="w-full bg-gradient-to-t from-indigo-600 to-purple-500 rounded-t h-[75%] shadow-[0_0_15px_rgba(99,102,241,0.5)] relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-bold text-white">Now</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="glass p-8 rounded-3xl border border-indigo-500/30 relative">
+                        <div class="flex flex-col gap-6">
+                            <div class="flex items-center gap-4 opacity-50">
+                                <div class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-white"><svg style="width:20px;height:20px" class="inline-block shrink-0 align-text-bottom w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+</svg></div>
+                                <div class="h-0.5 flex-1 bg-gray-700"></div>
+                                <div class="text-sm">Client Connecté</div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center text-white shadow-[0_0_15px_rgba(79,70,229,0.5)]"><svg style="width:24px;height:24px" class="inline-block shrink-0 align-text-bottom w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/>
+</svg></div>
+                                <div class="h-1 flex-1 bg-gray-700 relative overflow-hidden rounded">
+                                    <div class="absolute top-0 left-0 h-full w-1/2 bg-indigo-500 animate-[width_2s_ease-in-out_infinite]"></div>
+                                </div>
+                                <div class="font-bold text-indigo-400">Paiement Mobile</div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-green-600 flex items-center justify-center text-white shadow-[0_0_15px_rgba(22,163,74,0.5)]"><svg style="width:24px;height:24px" class="inline-block shrink-0 align-text-bottom w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/>
+</svg></div>
+                                <div class="h-0.5 flex-1 bg-green-900"></div>
+                                <div class="font-bold text-white">Votre Compte</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <h2 class="text-4xl font-bold mb-6" x-text="t.revenue_title[lang]">Votre argent, dans votre poche.</h2>
+                    <p class="text-gray-400 text-lg mb-6" x-text="t.revenue_desc[lang]">Le système collecte l'argent et le verse sur vos comptes agrégateurs sécurisés. Suivez chaque franc.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span class="text-gray-300" x-text="t.revenue_check1[lang]">Retraits instantanés</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span class="text-gray-300" x-text="t.revenue_check2[lang]">Aucune commission cachée</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span class="text-gray-300" x-text="t.revenue_check3[lang]">Rapports comptables exportables</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 border-y border-white/5 bg-[#0f1422]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/30 text-blue-400 text-xs font-bold border border-blue-500/30 mb-4">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    <span x-text="t.kyc_badge[lang]">Sécurité Bancaire</span>
+                </div>
+                <h2 class="text-3xl font-bold mb-4" x-text="t.kyc_title[lang]">Conformité &amp; KYC</h2>
+                <p class="text-gray-400" x-text="t.kyc_desc[lang]">Respectez les réglementations locales (Bénin Télécom, etc.) en collectant l'identité des utilisateurs de manière sécurisée.</p>
+            </div>
+            <div class="flex gap-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto bg-white/5 rounded-full flex items-center justify-center mb-2">
+                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0c0 .883-.393 1.627-1.006 2.126A2.485 2.485 0 0115 8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500">Conforme Loi</span>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto bg-white/5 rounded-full flex items-center justify-center mb-2">
+                         <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500">Données Chiffrées</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4" x-text="t.feat_title[lang]">Tout ce dont vous avez besoin</h2>
+                <p class="text-gray-400 text-lg" x-text="t.feat_sub[lang]">Une suite d'outils puissants pour votre business WiFi.</p>
+            </div>
+
+            
+            <div class="flex justify-center">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 max-w-7xl w-full">
+
+                    
+                    <div class="glass-card p-8 rounded-3xl group"> 
+                        <div class="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-indigo-500 transition duration-300">
+                            
+                            <svg class="w-7 h-7 text-indigo-400 group-hover:text-white transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" x-text="t.feat_4_title[lang]">VPN</h3>
+                        <p class="text-gray-400 leading-relaxed" x-text="t.feat_4_desc[lang]">Intégration native d'un VPN sur votre routeur pour un accès à distance via WebFig, Mikhmon ou Winbox, depuis n'importe où dans le monde.</p>
+                    </div>
+
+                    
+                    <div class="glass-card p-8 rounded-3xl group">
+                        <div class="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-indigo-500 transition duration-300">
+                            <svg class="w-7 h-7 text-indigo-400 group-hover:text-white transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" x-text="t.feat_1_title[lang]">Paiements Mobile Money</h3>
+                        <p class="text-gray-400 leading-relaxed" x-text="t.feat_1_desc[lang]">Intégration native. Vos clients achètent leur ticket et reçoivent le code par SMS.</p>
+                    </div>
+
+                    
+                    <div class="glass-card p-8 rounded-3xl group">
+                        <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-purple-500 transition duration-300">
+                            <svg class="w-7 h-7 text-purple-400 group-hover:text-white transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" x-text="t.feat_2_title[lang]">Gestion Multi-Routeurs</h3>
+                        <p class="text-gray-400 leading-relaxed" x-text="t.feat_2_desc[lang]">Connectez 1 ou 50 routeurs MikroTik. Centralisez tout en un clic.</p>
+                    </div>
+
+                    
+                    <div class="glass-card p-8 rounded-3xl group">
+                        <div class="w-14 h-14 bg-pink-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-pink-500 transition duration-300">
+                            <svg class="w-7 h-7 text-pink-400 group-hover:text-white transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" x-text="t.feat_3_title[lang]">Tableau de Bord Financier</h3>
+                        <p class="text-gray-400 leading-relaxed" x-text="t.feat_3_desc[lang]">Suivez vos revenus en temps réel. Sachez exactement combien vous avez gagné.</p>
+                    </div>
+
+                    
+                    <div class="glass-card p-8 rounded-3xl group">
+                        <div class="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-emerald-500 transition duration-300">
+                            <svg class="w-7 h-7 text-emerald-400 group-hover:text-white transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" x-text="t.feat_5_title[lang]">Réseau de revendeurs</h3>
+                        <p class="text-gray-400 leading-relaxed" x-text="t.feat_5_desc[lang]">Confiez la vente de vos tickets à des revendeurs. Chacun dispose de son propre espace, et vous gardez le contrôle des stocks.</p>
+                    </div>
+
+                    
+                    <div class="glass-card p-8 rounded-3xl group">
+                        <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-500 transition duration-300">
+                            <svg class="w-7 h-7 text-blue-400 group-hover:text-white transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" x-text="t.feat_6_title[lang]">Reprise de votre parc</h3>
+                        <p class="text-gray-400 leading-relaxed" x-text="t.feat_6_desc[lang]">Vous utilisez déjà mikhmon ? Importez vos tickets et vos profils existants sans repartir de zéro.</p>
+                    </div>
+
+                    
+                    <div class="glass-card p-8 rounded-3xl group">
+                        <div class="w-14 h-14 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-amber-500 transition duration-300">
+                            <svg class="w-7 h-7 text-amber-400 group-hover:text-white transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" x-text="t.feat_7_title[lang]">Ventes en espèces</h3>
+                        <p class="text-gray-400 leading-relaxed" x-text="t.feat_7_desc[lang]">Encaissez aussi en liquide. Les ventes physiques sont enregistrées et suivies exactement comme les paiements Mobile Money.</p>
+                    </div>
+
+                    
+                    <div class="glass-card p-8 rounded-3xl group">
+                        <div class="w-14 h-14 bg-cyan-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-cyan-500 transition duration-300">
+                            <svg class="w-7 h-7 text-cyan-400 group-hover:text-white transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" x-text="t.feat_8_title[lang]">Sessions &amp; profils tarifaires</h3>
+                        <p class="text-gray-400 leading-relaxed" x-text="t.feat_8_desc[lang]">Qui est connecté, combien de temps, à quel débit. Créez vos profils de tickets : durée, vitesse, prix.</p>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    
+    
+            <section id="mobile" class="py-24 px-6 relative overflow-hidden bg-[#080b14]">
+        <div class="max-w-7xl mx-auto relative z-10">
+
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+                
+                <div>
+                    <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-6">
+                        <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                        <span class="text-indigo-200 text-xs md:text-sm font-bold tracking-wider" x-text="t.mobile_badge[lang]">Application Android</span>
+                    </div>
+
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">
+                        <span x-text="t.mobile_title[lang]">Votre WiFi Zone dans votre poche.</span>
+                    </h2>
+
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed" x-text="t.mobile_desc[lang]">Vendez un ticket, validez un client, ouvrez MIKHMON et suivez vos recettes depuis votre téléphone — même quand vous n'êtes pas devant l'ordinateur.</p>
+
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-indigo-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-gray-300" x-text="t.mobile_f1[lang]">Vente rapide : le revendeur encaisse et remet le ticket en quelques secondes.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-indigo-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-gray-300" x-text="t.mobile_f2[lang]">Clients KYC : statuez sur une pièce d'identité depuis le téléphone.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-indigo-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-gray-300" x-text="t.mobile_f3[lang]">Vos routeurs sous les yeux : sessions en cours, tarifs, stock de tickets.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-indigo-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-gray-300" x-text="t.mobile_f4[lang]">Rapports de ventes générés à la demande, récupérés par lien sécurisé.</span>
+                        </li>
+                    </ul>
+
+                    
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+                        <a href="https://xpeedmanage.com/application/telecharger"
+                           class="inline-flex items-center justify-center gap-3 bg-indigo-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-indigo-500 transition transform hover:-translate-y-1 shadow-xl shadow-indigo-500/20">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            <span x-text="t.mobile_cta[lang]">Télécharger l'application</span>
+                        </a>
+
+                        <a href="https://pwa.xpeedmanage.com" target="_blank" rel="noopener"
+                           class="inline-flex items-center justify-center gap-3 glass px-8 py-4 rounded-xl font-bold text-lg border border-white/10 hover:border-indigo-400/40 hover:text-indigo-200 transition transform hover:-translate-y-1">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-9c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9zM3.6 9h16.8M3.6 15h16.8"></path></svg>
+                            <span x-text="t.mobile_pwa_cta[lang]">Ouvrir dans le navigateur</span>
+                        </a>
+                    </div>
+
+                    <p class="text-sm text-indigo-200/70 mb-6 leading-relaxed" x-text="t.mobile_pwa_hint[lang]">Rien à installer, et toujours la dernière version.</p>
+
+                    <div class="text-sm text-gray-500 leading-relaxed mb-6">
+                        <span class="text-gray-300 font-semibold">58,2 Mo</span>
+                        &middot; APK Android
+                                            </div>
+
+                    <p class="text-xs text-gray-500 max-w-md leading-relaxed" x-text="t.mobile_unknown_sources[lang]">L'application n'est pas encore distribuée par le Play Store : à l'installation, Android demandera l'autorisation d'installer depuis cette source.</p>
+                </div>
+
+                
+                <div class="flex justify-center lg:justify-end">
+                    <div class="relative w-[280px] h-[560px] rounded-[2.5rem] border-[10px] border-[#1b2030] bg-[#0B0F1A] shadow-2xl shadow-indigo-900/40">
+                        
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-6 bg-[#1b2030] rounded-b-2xl"></div>
+
+                        <div class="p-5 pt-10 h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="text-sm font-extrabold">Xpeed<span class="text-indigo-500">Manage</span></div>
+                                <div class="w-8 h-8 rounded-full bg-indigo-600/30 border border-indigo-500/40"></div>
+                            </div>
+
+                            <div class="rounded-2xl p-4 mb-4 bg-gradient-to-br from-indigo-600 to-purple-700">
+                                <p class="text-[11px] text-indigo-200 uppercase tracking-wider font-bold mb-1" x-text="t.mobile_mock_sales[lang]">Ventes du jour</p>
+                                <p class="text-2xl font-extrabold">78 500 <span class="text-sm font-medium">FCFA</span></p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="glass-card rounded-xl p-3">
+                                    <p class="text-[10px] text-gray-500 uppercase tracking-wider font-bold" x-text="t.mobile_mock_active[lang]">Connectés</p>
+                                    <p class="text-lg font-bold">42</p>
+                                </div>
+                                <div class="glass-card rounded-xl p-3">
+                                    <p class="text-[10px] text-gray-500 uppercase tracking-wider font-bold" x-text="t.mobile_mock_stock[lang]">Tickets</p>
+                                    <p class="text-lg font-bold">316</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 flex-1">
+                                <div class="glass-card rounded-xl p-3 flex items-center gap-3">
+                                    <div class="w-2 h-8 rounded-full bg-green-400"></div>
+                                    <div class="flex-1">
+                                        <div class="h-2 w-2/3 bg-white/20 rounded-full mb-2"></div>
+                                        <div class="h-2 w-1/3 bg-white/10 rounded-full"></div>
+                                    </div>
+                                </div>
+                                <div class="glass-card rounded-xl p-3 flex items-center gap-3">
+                                    <div class="w-2 h-8 rounded-full bg-green-400"></div>
+                                    <div class="flex-1">
+                                        <div class="h-2 w-1/2 bg-white/20 rounded-full mb-2"></div>
+                                        <div class="h-2 w-1/4 bg-white/10 rounded-full"></div>
+                                    </div>
+                                </div>
+                                <div class="glass-card rounded-xl p-3 flex items-center gap-3">
+                                    <div class="w-2 h-8 rounded-full bg-gray-600"></div>
+                                    <div class="flex-1">
+                                        <div class="h-2 w-3/5 bg-white/20 rounded-full mb-2"></div>
+                                        <div class="h-2 w-1/3 bg-white/10 rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="h-1 w-24 bg-white/20 rounded-full mx-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="mt-20">
+                <div class="text-center mb-10">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-3" x-text="t.install_title[lang]">L'installer en 4 étapes</h3>
+                    <p class="text-gray-400" x-text="t.install_sub[lang]">Comptez deux minutes, sur n'importe quel téléphone Android.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-lg mb-4">1</div>
+                        <h4 class="font-bold mb-2" x-text="t.install_1_title[lang]">Téléchargez</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed" x-text="t.install_1_desc[lang]">Touchez le bouton bleu ci-dessus. Le fichier arrive dans vos téléchargements.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-lg mb-4">2</div>
+                        <h4 class="font-bold mb-2" x-text="t.install_2_title[lang]">Ouvrez le fichier</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed" x-text="t.install_2_desc[lang]">Touchez la notification « Téléchargement terminé », ou ouvrez Fichiers puis le dossier Téléchargements.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-lg mb-4">3</div>
+                        <h4 class="font-bold mb-2" x-text="t.install_3_title[lang]">Autorisez une fois</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed" x-text="t.install_3_desc[lang]">Android affiche « Installer des applications inconnues ». Touchez Paramètres, activez l'autorisation, puis revenez en arrière.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-lg mb-4">4</div>
+                        <h4 class="font-bold mb-2" x-text="t.install_4_title[lang]">Installez et connectez-vous</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed" x-text="t.install_4_desc[lang]">Touchez Installer, puis Ouvrir. Entrez les identifiants de votre compte Xpeed Manage.</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex items-start gap-3 text-sm text-gray-500 max-w-3xl mx-auto">
+                    <svg class="w-5 h-5 flex-shrink-0 mt-0.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <p class="leading-relaxed" x-text="t.install_note[lang]">L'étape 3 est normale et ne se fait qu'une fois : Android la demande pour toute application installée en dehors du Play Store. Vous pouvez désactiver l'autorisation juste après.</p>
+                </div>
+            </div>
+
+            
+            <div class="mt-16 glass rounded-3xl p-6 md:p-10">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                    <h3 class="text-xl md:text-2xl font-bold" x-text="t.mobile_notes_title[lang]">Nouveautés de cette version</h3>
+
+                    <div class="flex flex-wrap items-center gap-3 text-sm">
+                        <span class="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 px-3 py-1.5 rounded-full font-bold">
+                            <span x-text="t.mobile_version[lang]">Version</span> 1.3.2
+                        </span>
+                                                    <span class="text-gray-500">
+                                <span x-text="t.mobile_published_on[lang]">Publiée le</span> 04/10/2026
+                            </span>
+                                            </div>
+                </div>
+
+                                    <p class="text-gray-500" x-text="t.mobile_notes_empty[lang]">Aucune note pour cette version.</p>
+                            </div>
+        </div>
+    </section>
+    
+    <section id="pricing" class="py-20 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 text-white" x-text="t.price_title[lang]">Des tarifs transparents</h2>
+                <p class="text-gray-400 text-lg" x-text="t.price_sub[lang]">Commencez gratuitement, évoluez quand vous voulez.</p>
+            </div>
+
+                        <div class="max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 mx-auto mb-16">
+                                <div class="glass p-8 rounded-[2rem] border border-gray-700 bg-white/5 hover:bg-white/10 transition-all duration-300 text-center relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-gray-700 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                        DÉCOUVERTE
+                    </div>
+
+                    <h3 class="text-2xl font-bold mb-2 text-white">Essai</h3>
+                    <p class="text-gray-400 text-sm mb-6">Testez la puissance de XpeedManage.</p>
+
+                    <div class="mb-8 flex justify-center items-baseline gap-1">
+                        <span class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-400">0</span>
+                        <span class="text-gray-400 font-medium">FCFA / 30 <span x-text="lang === 'fr' ? 'jours' : 'days'">jours</span></span>
+                    </div>
+
+                    <ul class="space-y-3 mb-8 text-gray-300 inline-block text-left">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>1 <span x-text="t.router_label[lang]">Routeur(s)</span></span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-text="t.access_full[lang]">Accès complet au panel</span>
+                        </li>
+                    </ul>
+
+                    <a href="/gestionspeed/register?plan=4" 
+                       class="block w-full py-3 rounded-xl font-bold bg-gray-700 hover:bg-gray-600 text-white transition-colors border border-gray-600"
+                       x-text="t.btn_trial[lang]">Commencer mon essai gratuit</a>
+                </div>
+                
+                                                <div class="glass p-8 rounded-[2rem] border border-emerald-500/40 bg-emerald-500/5 hover:bg-emerald-500/10 transition-all duration-300 text-center relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg" x-text="t.free_badge[lang]">
+                        SANS ABONNEMENT
+                    </div>
+
+                    <h3 class="text-2xl font-bold mb-2 text-white" x-text="t.free_title[lang]">Offre gratuite</h3>
+                    <p class="text-gray-400 text-sm mb-6" x-text="t.free_desc[lang]">Xpeed encaisse vos ventes en ligne et vous reverse le reste. Aucun abonnement à payer.</p>
+
+                    <div class="mb-8 flex justify-center items-baseline gap-2">
+                        <span class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-emerald-500">5 – 10 %</span>
+                        <span class="text-gray-400 font-medium" x-text="t.free_per_sale[lang]">par vente en ligne</span>
+                    </div>
+
+                    <ul class="space-y-3 mb-8 text-gray-300 inline-block text-left">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>1 <span x-text="t.router_label[lang]">Routeur(s)</span></span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-text="t.free_included[lang]">Tableau de bord, tarifs, tickets en ligne, clients, VPN</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-text="t.free_payout[lang]">Reversement sur votre numéro Mobile Money</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span>Burkina Faso, Bénin, Congo, Côte d&#039;Ivoire, Niger, Sénégal, Togo</span>
+                        </li>
+                    </ul>
+
+                    <a href="/gestionspeed/register?offre=gratuit"
+                       class="block w-full py-3 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
+                       x-text="t.free_btn[lang]">Commencer gratuitement</a>
+                </div>
+                            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+                                    
+                    <div class="glass p-8 rounded-[2rem] flex flex-col relative transition-all duration-300 w-full h-full
+                        border border-gray-800 bg-gray-900/40 hover:bg-gray-800/60">
+                        
+                                                
+                        <h3 class="text-2xl font-bold mb-2 text-white">Basique</h3>
+                        <p class="text-gray-400 text-sm mb-6 min-h-[40px]"></p>
+                        
+                        <div class="mb-8 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold text-white">
+                                1 500
+                            </span>
+                            <span class="text-gray-400 font-medium">FCFA / <span x-text="lang === 'fr' ? 'mois' : 'mo'">mois</span></span>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8 flex-grow text-gray-300">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="font-medium text-white">1 <span x-text="t.router_label[lang]">Routeur(s)</span></span>
+                            </li>
+
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span x-text="t.vpn_routeur[lang]">Un VPN pour chaque routeur</span>
+                            </li>
+
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span x-text="t.unlimited_trans[lang]">Transactions illimitées</span>
+                            </li>
+                            
+                             <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Support WhatsApp VIP</span>
+                            </li>
+                        </ul>
+
+                        <a href="/gestionspeed/register?plan=2" 
+                        class="w-full py-4 rounded-xl font-bold text-center transition duration-300 mt-auto
+                        bg-white/10 hover:bg-white/20 text-white">
+                            <span x-text="t.choose_plan[lang]">Choisir</span> Basique
+                        </a>
+                    </div>
+                                    
+                    <div class="glass p-8 rounded-[2rem] flex flex-col relative transition-all duration-300 w-full h-full
+                        border-2 border-indigo-500 shadow-[0_0_30px_rgba(99,102,241,0.3)] bg-gray-900/80 scale-100 lg:scale-110 z-20">
+                        
+                                                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-full text-center">
+                                <span class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg" x-text="t.recommended[lang]">Recommandé</span>
+                            </div>
+                                                
+                        <h3 class="text-2xl font-bold mb-2 text-white">Pro</h3>
+                        <p class="text-gray-400 text-sm mb-6 min-h-[40px]"></p>
+                        
+                        <div class="mb-8 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold text-white">
+                                4 000
+                            </span>
+                            <span class="text-gray-400 font-medium">FCFA / <span x-text="lang === 'fr' ? 'mois' : 'mo'">mois</span></span>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8 flex-grow text-gray-300">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="font-medium text-white">2 <span x-text="t.router_label[lang]">Routeur(s)</span></span>
+                            </li>
+
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span x-text="t.vpn_routeur[lang]">Un VPN pour chaque routeur</span>
+                            </li>
+
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span x-text="t.unlimited_trans[lang]">Transactions illimitées</span>
+                            </li>
+                            
+                             <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Support WhatsApp VIP</span>
+                            </li>
+                        </ul>
+
+                        <a href="/gestionspeed/register?plan=3" 
+                        class="w-full py-4 rounded-xl font-bold text-center transition duration-300 mt-auto
+                        bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg">
+                            <span x-text="t.choose_plan[lang]">Choisir</span> Pro
+                        </a>
+                    </div>
+                                    
+                    <div class="glass p-8 rounded-[2rem] flex flex-col relative transition-all duration-300 w-full h-full
+                        border border-gray-800 bg-gray-900/40 hover:bg-gray-800/60">
+                        
+                                                
+                        <h3 class="text-2xl font-bold mb-2 text-white">Premium</h3>
+                        <p class="text-gray-400 text-sm mb-6 min-h-[40px]"></p>
+                        
+                        <div class="mb-8 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold text-white">
+                                5 000
+                            </span>
+                            <span class="text-gray-400 font-medium">FCFA / <span x-text="lang === 'fr' ? 'mois' : 'mo'">mois</span></span>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8 flex-grow text-gray-300">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="font-medium text-white">3 <span x-text="t.router_label[lang]">Routeur(s)</span></span>
+                            </li>
+
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span x-text="t.vpn_routeur[lang]">Un VPN pour chaque routeur</span>
+                            </li>
+
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span x-text="t.unlimited_trans[lang]">Transactions illimitées</span>
+                            </li>
+                            
+                             <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Support WhatsApp VIP</span>
+                            </li>
+                        </ul>
+
+                        <a href="/gestionspeed/register?plan=1" 
+                        class="w-full py-4 rounded-xl font-bold text-center transition duration-300 mt-auto
+                        bg-white/10 hover:bg-white/20 text-white">
+                            <span x-text="t.choose_plan[lang]">Choisir</span> Premium
+                        </a>
+                    </div>
+                            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-5xl mx-auto rounded-[2.5rem] p-8 md:p-16 relative overflow-hidden text-center bg-gradient-to-r from-indigo-900 to-purple-900 border border-indigo-500/30">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+            
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 relative z-10" x-text="t.contact_title[lang]">Une question ? Un besoin spécifique ?</h2>
+            <p class="text-indigo-200 text-lg mb-10 max-w-2xl mx-auto relative z-10" x-text="t.contact_desc[lang]">Notre équipe est basée à Cotonou et prête à vous aider.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-6 relative z-10">
+                <a href="https://wa.me/+2290140156668" class="flex items-center justify-center gap-3 bg-[#25D366] text-white px-6 py-4 rounded-xl font-bold hover:bg-[#20bd5a] transition shadow-lg">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    WhatsApp
+                </a>
+                <a href="mailto:assistance@xpeedmanage.com" class="flex items-center justify-center gap-3 glass px-6 py-4 rounded-xl font-bold hover:bg-white/10 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center text-gray-500 bg-[#080b14]">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8 mb-8 text-left">
+            <div class="col-span-1 md:col-span-2">
+                <div class="text-xl font-extrabold text-white mb-4">Xpeed<span class="text-indigo-500">Manage</span></div>
+                <p class="text-sm mb-4" x-text="t.footer_desc[lang]">La solution complète pour automatiser votre business de WiFi Zone en Afrique.</p>
+                <div class="inline-flex items-center gap-2 border border-white/10 rounded-full px-3 py-1">
+                    <span class="text-xs font-bold text-gray-400">MADE IN AFRICA</span>
+                    <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+                </div>
+                <p class="text-sm mt-4">Cotonou, Bénin.</p>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-4" x-text="t.footer_links[lang]">Liens utiles</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-indigo-400">Accueil</a></li>
+                    <li><a href="#pricing" class="hover:text-indigo-400">Tarifs</a></li>
+                    <li><a href="/gestionspeed/login" class="hover:text-indigo-400">Connexion</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4" x-text="t.footer_legal[lang]">Mentions Légales</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="https://xpeedmanage.com/legal#cgu" class="hover:text-indigo-400">CGU</a></li>
+                    <li><a href="https://xpeedmanage.com/privacy#privacy" class="hover:text-indigo-400">Confidentialité</a></li>
+                </ul>
+           </div>
+        </div>
+        <div class="border-t border-white/5 pt-8">
+            <p class="text-sm">© 2026 XpeedManage. DIGITAL CONCEPT CENTER.</p>
+        </div>
+    </footer>
+
+    <script>
+        function app() {
+            return {
+                lang: 'fr',
+                toggleLang() {
+                    this.lang = this.lang === 'fr' ? 'en' : 'fr';
+                },
+                t: {
+                    // Navigation
+                    nav_home: { fr: 'Accueil', en: 'Home' },
+                    nav_features: { fr: 'Fonctionnalités', en: 'Features' },
+                    nav_payments: { fr: 'Paiements', en: 'Payments' },
+                    nav_pricing: { fr: 'Tarifs', en: 'Pricing' },
+                    nav_login: { fr: 'Connexion', en: 'Login' },
+                    nav_start: { fr: 'Commencer', en: 'Get Started' },
+                    nav_register: { fr: "S'inscrire", en: 'Register' },
+                    nav_mobile: { fr: 'Application', en: 'Mobile app' },
+
+                    // Application mobile
+                    // Les valeurs qui dépendent de la version publiée (numéro,
+                    // taille, date, notes) viennent de la base et sont rendues
+                    // par Blade — elles n'ont pas leur place ici.
+                    mobile_badge: { fr: 'Application Android', en: 'Android app' },
+                    mobile_title: { fr: 'Votre WiFi Zone dans votre poche.', en: 'Your WiFi Zone in your pocket.' },
+                    mobile_desc: { fr: "Vendez un ticket, validez un client, ouvrez MIKHMON et suivez vos recettes depuis votre téléphone — même quand vous n'êtes pas devant l'ordinateur.", en: 'Sell a ticket, approve a customer, open MIKHMON and track your revenue from your phone — even when you are away from the computer.' },
+                    mobile_f1: { fr: 'Vente rapide : le revendeur encaisse et remet le ticket en quelques secondes.', en: 'Quick sale: your reseller takes the money and hands over the ticket in seconds.' },
+                    mobile_f2: { fr: "Clients KYC : statuez sur une pièce d'identité depuis le téléphone.", en: 'KYC customers: approve or reject an ID document straight from your phone.' },
+                    mobile_f3: { fr: 'Vos routeurs sous les yeux : sessions en cours, tarifs, stock de tickets.', en: 'Your routers at a glance: live sessions, pricing, ticket stock.' },
+                    mobile_f4: { fr: 'Rapports de ventes générés à la demande, récupérés par lien sécurisé.', en: 'Sales reports generated on demand, retrieved through a secure link.' },
+                    mobile_cta: { fr: "Télécharger l'application", en: 'Download the app' },
+                    mobile_pwa_cta: { fr: 'Ouvrir dans le navigateur', en: 'Open in your browser' },
+                    mobile_pwa_hint: { fr: 'Rien à installer, et toujours la dernière version.', en: 'Nothing to install, and always the latest version.' },
+                    mobile_min_android: { fr: 'Android', en: 'Android' },
+                    mobile_unknown_sources: { fr: "L'application n'est pas encore distribuée par le Play Store : à l'installation, Android demandera l'autorisation d'installer depuis cette source.", en: 'The app is not on the Play Store yet: during installation, Android will ask you to allow installs from this source.' },
+                    mobile_notes_title: { fr: 'Nouveautés de cette version', en: "What's new in this version" },
+                    mobile_notes_empty: { fr: 'Aucune note pour cette version.', en: 'No notes for this version.' },
+                    mobile_version: { fr: 'Version', en: 'Version' },
+                    mobile_published_on: { fr: 'Publiée le', en: 'Released on' },
+                    mobile_mock_sales: { fr: 'Ventes du jour', en: "Today's sales" },
+                    mobile_mock_active: { fr: 'Connectés', en: 'Online' },
+                    mobile_mock_stock: { fr: 'Tickets', en: 'Tickets' },
+
+                    // Application mobile — installation
+                    install_title: { fr: "L'installer en 4 étapes", en: 'Install it in 4 steps' },
+                    install_sub: { fr: "Comptez deux minutes, sur n'importe quel téléphone Android.", en: 'About two minutes, on any Android phone.' },
+                    install_1_title: { fr: 'Téléchargez', en: 'Download' },
+                    install_1_desc: { fr: 'Touchez le bouton bleu ci-dessus. Le fichier arrive dans vos téléchargements.', en: 'Tap the blue button above. The file lands in your downloads.' },
+                    install_2_title: { fr: 'Ouvrez le fichier', en: 'Open the file' },
+                    install_2_desc: { fr: 'Touchez la notification « Téléchargement terminé », ou ouvrez Fichiers puis le dossier Téléchargements.', en: 'Tap the "Download complete" notification, or open Files and go to the Downloads folder.' },
+                    install_3_title: { fr: 'Autorisez une fois', en: 'Allow it once' },
+                    install_3_desc: { fr: "Android affiche « Installer des applications inconnues ». Touchez Paramètres, activez l'autorisation, puis revenez en arrière.", en: 'Android shows "Install unknown apps". Tap Settings, turn the permission on, then go back.' },
+                    install_4_title: { fr: 'Installez et connectez-vous', en: 'Install and sign in' },
+                    install_4_desc: { fr: 'Touchez Installer, puis Ouvrir. Entrez les identifiants de votre compte Xpeed Manage.', en: 'Tap Install, then Open. Enter your Xpeed Manage account details.' },
+                    install_note: { fr: "L'étape 3 est normale et ne se fait qu'une fois : Android la demande pour toute application installée en dehors du Play Store. Vous pouvez désactiver l'autorisation juste après.", en: 'Step 3 is normal and happens only once: Android asks for it for any app installed outside the Play Store. You can turn the permission back off right after.' },
+
+                    // Hero
+                    hero_badge: { fr: 'Lancez-vous dès maintenant', en: 'Start your journey now' },
+                    hero_title_1: { fr: 'Gérez votre Empire WiFi', en: 'Manage your WiFi Empire' },
+                    hero_title_gradient: { fr: 'sans lever le petit doigt.', en: 'without lifting a finger.' },
+                    hero_sub: { fr: 'Automatisez la vente de tickets, encaissez par Mobile Money et surveillez vos MikroTik depuis votre canapé.', en: 'Automate ticket sales, accept Mobile Money payments, and monitor your MikroTik routers from your couch.' },
+                    cta_primary: { fr: 'Essayer Gratuitement', en: 'Try for Free' },
+                    cta_secondary: { fr: 'Voir la Démo', en: 'View Demo' },
+                    trusted_by: { fr: 'Compatible avec', en: 'Works with' },
+
+                    // Payments
+                    pay_title: { fr: 'Encaissez partout en Afrique.', en: 'Accept payments across Africa.' },
+                     
+                     pay_dispo: { fr: 'Plus de 20+ Pays disponibles.', en: 'More than 20+ countries available.' },
+                    pay_desc: { fr: 'Ne perdez plus de clients faute de monnaie. Intégrez Mobile Money et cartes bancaires instantanément.', en: 'Stop losing customers due to lack of change. Integrate Mobile Money and bank cards instantly.' },
+                    pay_momo: { fr: 'Paiement direct via USSD/App', en: 'Direct payment via USSD/App' },
+                    pay_card: { fr: 'Pour vos clients internationaux', en: 'For your international clients' },
+
+                    // Tech/Logs
+                    tech_title: { fr: 'Puissance Technique', en: 'Technical Power' },
+                    tech_desc: { fr: 'Monitoring temps réel, logs détaillés et graphiques de performance.', en: 'Real-time monitoring, detailed logs, and performance charts.' },
+
+                    // Revenue
+                    revenue_title: { fr: 'Votre argent, dans votre poche.', en: 'Your money, in your pocket.' },
+                    revenue_desc: { fr: 'Le système collecte l\'argent et le verse sur vos comptes agrégateurs sécurisés. Suivez chaque franc.', en: 'The system collects money and deposits it into your secure aggregator accounts. Track every cent.' },
+                    revenue_check1: { fr: 'Retraits instantanés', en: 'Instant withdrawals' },
+                    revenue_check2: { fr: 'Aucune commission cachée', en: 'No hidden commissions' },
+                    revenue_check3: { fr: 'Rapports comptables exportables', en: 'Exportable accounting reports' },
+
+                    // KYC
+                    kyc_badge: { fr: 'Sécurité Bancaire', en: 'Bank Grade Security' },
+                    kyc_title: { fr: 'Conformité & KYC', en: 'Compliance & KYC' },
+                    kyc_desc: { fr: 'Respectez les réglementations locales (Bénin Télécom, etc.) en collectant l\'identité des utilisateurs de manière sécurisée.', en: 'Comply with local regulations by securely collecting user identities.' },
+
+                    // Features
+                    feat_title: { fr: 'Tout ce dont vous avez besoin', en: 'Everything you need' },
+                    feat_sub: { fr: 'Une suite d\'outils puissants pour votre business WiFi.', en: 'A powerful suite of tools for your WiFi business.' },
+                    feat_1_title: { fr: 'Paiements Mobile Money', en: 'Mobile Money Payments' },
+                    feat_1_desc: { fr: 'Intégration native. Vos clients achètent leur ticket et reçoivent le code par SMS.', en: 'Native integration. Clients buy tickets and get codes via SMS.' },
+                    feat_2_title: { fr: 'Gestion Multi-Routeurs', en: 'Multi-Router Management' },
+                    feat_2_desc: { fr: 'Connectez 1 ou 50 routeurs MikroTik. Centralisez tout en un clic.', en: 'Connect 1 or 50 MikroTik routers. Centralize everything in one click.' },
+                    feat_3_title: { fr: 'Tableau de Bord Financier', en: 'Financial Dashboard' },
+                    feat_3_desc: { fr: 'Suivez vos revenus en temps réel. Sachez exactement combien vous avez gagné.', en: 'Track revenue in real-time. Know exactly how much you earned.' },
+                    
+                    feat_4_title: { fr: 'VPN', en: 'VPN' },
+                    feat_4_desc: { fr: "Intégration native d'un VPN sur votre routeur pour un accès à distance via WebFig, Mikhmon ou Winbox, depuis n'importe où dans le monde.", en: "Native VPN integration on your router for remote access via WebFig, Mikhmon or Winbox, from anywhere in the world." },
+
+                    feat_5_title: { fr: 'Réseau de revendeurs', en: 'Reseller Network' },
+                    feat_5_desc: { fr: "Confiez la vente de vos tickets à des revendeurs. Chacun dispose de son propre espace, et vous gardez le contrôle des stocks.", en: "Delegate ticket sales to resellers. Each one gets their own dashboard, while you keep control of the stock." },
+
+                    feat_6_title: { fr: 'Reprise de votre parc', en: 'Migrate Your Setup' },
+                    feat_6_desc: { fr: "Vous utilisez déjà mikhmon ? Importez vos tickets et vos profils existants sans repartir de zéro.", en: "Already using mikhmon? Import your existing tickets and profiles without starting from scratch." },
+
+                    feat_7_title: { fr: 'Ventes en espèces', en: 'Cash Sales' },
+                    feat_7_desc: { fr: "Encaissez aussi en liquide. Les ventes physiques sont enregistrées et suivies exactement comme les paiements Mobile Money.", en: "Take cash payments too. Physical sales are recorded and tracked exactly like Mobile Money payments." },
+
+                    feat_8_title: { fr: 'Sessions & profils tarifaires', en: 'Sessions & Pricing' },
+                    feat_8_desc: { fr: "Qui est connecté, combien de temps, à quel débit. Créez vos profils de tickets : durée, vitesse, prix.", en: "Who is connected, for how long, at what speed. Build your own ticket profiles: duration, bandwidth, price." },
+
+                    // Pricing
+                    price_title: { fr: 'Des tarifs transparents', en: 'Transparent Pricing' },
+                    price_sub: { fr: 'Commencez gratuitement, évoluez quand vous voulez.', en: 'Start for free, scale when you need.' },
+                    btn_trial: { fr: 'Commencer mon essai gratuit', en: 'Start my free trial' },
+                    free_badge: { fr: 'SANS ABONNEMENT', en: 'NO SUBSCRIPTION' },
+                    free_title: { fr: 'Offre gratuite', en: 'Free plan' },
+                    free_desc: { fr: 'Xpeed encaisse vos ventes en ligne et vous reverse le reste. Aucun abonnement à payer.', en: 'Xpeed collects your online sales and pays you the rest. No subscription to pay.' },
+                    free_per_sale: { fr: 'par vente en ligne', en: 'per online sale' },
+                    free_included: { fr: 'Tableau de bord, tarifs, tickets en ligne, clients, VPN', en: 'Dashboard, pricing, online tickets, customers, VPN' },
+                    free_payout: { fr: 'Reversement sur votre numéro Mobile Money', en: 'Payout to your Mobile Money number' },
+                    free_btn: { fr: 'Commencer gratuitement', en: 'Start for free' },
+                    router_label: { fr: 'Routeur(s)', en: 'Router(s)' },
+                    access_full: { fr: 'Accès complet au panel', en: 'Full panel access' },
+                    recommended: { fr: 'Recommandé', en: 'Recommended' },
+                    unlimited_trans: { fr: 'Transactions illimitées', en: 'Unlimited transactions' },
+                    vpn_routeur: { fr: 'Un VPN pour chaque routeur', en: 'One VPN for each router' },
+                    choose_plan: { fr: 'Choisir', en: 'Choose' },
+
+                    // Contact
+                    contact_title: { fr: 'Une question ? Un besoin spécifique ?', en: 'A question? Specific needs?' },
+                    contact_desc: { fr: 'Notre équipe est basée à Cotonou et prête à vous aider.', en: 'Our team is based in Cotonou and ready to help.' },
+
+                    // Footer
+                    footer_desc: { fr: 'La solution complète pour automatiser votre business de WiFi Zone en Afrique.', en: 'The complete solution to automate your WiFi Zone business in Africa.' },
+                    footer_links: { fr: 'Liens utiles', en: 'Useful Links' },
+                    footer_legal: { fr: 'Mentions Légales', en: 'Legal' }
+                }
+            }
+        }
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('globe-container');
+            if (!container) return;
+
+            const scene = new THREE.Scene();
+            
+            // Camera setup
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 15;
+            camera.position.y = 5;
+            camera.lookAt(0,0,0);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+
+            // Create Globe (Particle Sphere)
+            const geometry = new THREE.SphereGeometry(10, 64, 64);
+            const material = new THREE.PointsMaterial({
+                color: 0x6366f1, // Indigo color
+                size: 0.05,
+                transparent: true,
+                opacity: 0.8
+            });
+            const sphere = new THREE.Points(geometry, material);
+            scene.add(sphere);
+
+            // Add glowing nodes (Simulate cities)
+            const nodesGeometry = new THREE.BufferGeometry();
+            const nodesCount = 20;
+            const nodesPos = [];
+            for(let i=0; i<nodesCount; i++) {
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos((Math.random() * 2) - 1);
+                const r = 10.1; // Slightly outside sphere
+                nodesPos.push(
+                    r * Math.sin(phi) * Math.cos(theta),
+                    r * Math.sin(phi) * Math.sin(theta),
+                    r * Math.cos(phi)
+                );
+            }
+            nodesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(nodesPos, 3));
+            const nodesMaterial = new THREE.PointsMaterial({ color: 0x4ade80, size: 0.3 }); // Green dots
+            const nodes = new THREE.Points(nodesGeometry, nodesMaterial);
+            sphere.add(nodes); // Attach to sphere so they rotate together
+
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+                sphere.rotation.y += 0.002; // Slow rotation
+                sphere.rotation.x += 0.0005;
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // Resize Handler
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        });
+    </script>
+</body>
+</html>
