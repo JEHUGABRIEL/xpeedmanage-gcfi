@@ -1,0 +1,37 @@
+{
+  "title": "Gestion du Compte",
+  "fields": [
+    {
+      "label": "Nom commercial*",
+      "type": "INPUT:text",
+      "options": null
+    }
+  ],
+  "tabs": [
+    "Mon Compte",
+    "Paramètres Plateforme",
+    "Historique des abonnements"
+  ],
+  "buttons": [
+    "Agrandir la barre latérale",
+    "Réduire la barre latérale",
+    "Installer l'application",
+    "Fermer",
+    "Déconnexion",
+    "Payer mon abonnement",
+    "Changer mot de passe",
+    "Mon Compte",
+    "Paramètres Plateforme",
+    "Historique des abonnements",
+    "Enregistrer les modifications",
+    "×",
+    "×",
+    "GCFI Telecom",
+    "Réseau & Routeurs",
+    "Ventes & Tickets",
+    "Gestion",
+    "Support Technique",
+    "Configuration",
+    "Conformité & Sécurité"
+  ]
+}

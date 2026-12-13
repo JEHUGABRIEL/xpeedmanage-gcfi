@@ -1,0 +1,48 @@
+{
+  "title": "Créer Ticket Type",
+  "fields": [
+    {
+      "label": "Nom du Ticket*",
+      "type": "INPUT:text",
+      "options": null
+    },
+    {
+      "label": "Montant*",
+      "type": "INPUT:number",
+      "options": null
+    },
+    {
+      "label": "Validité (jours)",
+      "type": "INPUT:number",
+      "options": null
+    },
+    {
+      "label": "Routeur Concerné*",
+      "type": "SELECT:select-one",
+      "options": []
+    },
+    {
+      "label": "Description",
+      "type": "TEXTAREA:textarea",
+      "options": null
+    }
+  ],
+  "tabs": [],
+  "buttons": [
+    "Agrandir la barre latérale",
+    "Réduire la barre latérale",
+    "Installer l'application",
+    "Fermer",
+    "Déconnexion",
+    "Créer",
+    "Créer & Ajouter un autre",
+    "Annuler",
+    "GCFI Telecom",
+    "Réseau & Routeurs",
+    "Ventes & Tickets",
+    "Gestion",
+    "Support Technique",
+    "Configuration",
+    "Conformité & Sécurité"
+  ]
+}

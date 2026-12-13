@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCFI — WiFi Zone · Connexion</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-art">
+    <div class="brand">
+      <div class="brand-mark">G</div>
+      <div>
+        <div class="brand-name">GCFI</div>
+        <div class="brand-sub">WiFi Zone · Centrafrique</div>
+      </div>
+    </div>
+    <div>
+      <h2>Vos tickets WiFi. Encaissez sur Orange Money et Telecel.</h2>
+      <p>Un seul écran pour vos routeurs MikroTik et Ubiquiti, votre stock de tickets et vos recettes. Pensé pour Bangui, la province et les connexions lentes.</p>
+      <div class="trust">
+        <div>◉ Orange Money<br><span style="color:#5d6c88">encaissement et reversement</span></div>
+        <div>◉ Telecel Money<br><span style="color:#5d6c88">encaissement et reversement</span></div>
+        <div>◉ MikroTik · Ubiquiti<br><span style="color:#5d6c88">API et WireGuard</span></div>
+      </div>
+    </div>
+    <div class="muted" style="font-size:12px">Rue du Marché Lakouanga, Bangui · +236 72 72 72 08 · FCFA (XAF)</div>
+  </div>
+
+  <div class="login-side">
+    <form class="login-card" id="login-form">
+      <div style="font-size:22px;font-weight:700">Connexion</div>
+      <div class="muted">Accédez à votre espace GCFI WiFi Zone.</div>
+
+      <div class="field">
+        <label for="email">Adresse e-mail</label>
+        <input class="input" id="email" type="email" value="admin@gcfi.cf" required>
+      </div>
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input class="input" id="password" type="password" value="Gcfi2026!" required>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+        <label style="display:flex;gap:8px;align-items:center;color:#a4b3cd"><input type="checkbox"> Se souvenir de moi</label>
+        <a href="#" style="color:#93c5fd">Mot de passe oublié ?</a>
+      </div>
+
+      <p id="error" class="hint" style="color:#fca5a5;display:none"></p>
+
+      <button class="btn btn-primary btn-block" type="submit">Se connecter</button>
+
+      <div class="hint" style="text-align:center;line-height:1.7">
+        Compte de démonstration : admin@gcfi.cf / Gcfi2026!<br>
+        Code de vérification demandé sur un nouvel appareil.
+      </div>
+
+      <div style="border-top:1px solid var(--line-soft);padding-top:16px" class="muted">
+        <div style="font-size:11.5px;margin-bottom:6px">© GCFI Centrafrique · gcfitelecom@gmail.com</div>
+        <div style="font-size:11.5px"><a href="#" style="color:#8b9ab8">Conditions</a> · <a href="#" style="color:#8b9ab8">Confidentialité</a> · <a href="#" style="color:#8b9ab8">Aide</a></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('error');
+  err.style.display = 'none';
+  const btn = e.target.querySelector('button');
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+      }),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'Connexion impossible');
+    window.location.href = '/';
+  } catch (ex) {
+    err.textContent = ex.message;
+    err.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "title": "Créer Revendeur",
+  "fields": [
+    {
+      "label": "Nom Complet*",
+      "type": "INPUT:text",
+      "options": null
+    },
+    {
+      "label": "Email*",
+      "type": "INPUT:email",
+      "options": null
+    },
+    {
+      "label": "Mot de Passe",
+      "type": "INPUT:password",
+      "options": null
+    },
+    {
+      "label": "Compte Actif*",
+      "type": null,
+      "options": null
+    },
+    {
+      "label": "Pourcentage du revendeur*",
+      "type": "INPUT:number",
+      "options": null
+    },
+    {
+      "label": "Alerte de stock sous*",
+      "type": "INPUT:number",
+      "options": null
+    },
+    {
+      "label": "Téléphone du revendeur",
+      "type": "INPUT:tel",
+      "options": null
+    },
+    {
+      "label": "Routeurs Assignés*",
+      "type": "SELECT:select-multiple",
+      "options": []
+    }
+  ],
+  "tabs": [],
+  "buttons": [
+    "Agrandir la barre latérale",
+    "Réduire la barre latérale",
+    "Installer l'application",
+    "Fermer",
+    "Déconnexion",
+    "Créer",
+    "Créer & Ajouter un autre",
+    "Annuler",
+    "GCFI Telecom",
+    "Réseau & Routeurs",
+    "Ventes & Tickets",
+    "Gestion",
+    "Support Technique",
+    "Configuration",
+    "Conformité & Sécurité"
+  ]
+}

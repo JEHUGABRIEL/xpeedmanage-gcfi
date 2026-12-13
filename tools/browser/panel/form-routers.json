@@ -1,0 +1,68 @@
+{
+  "title": "Créer Routeur",
+  "fields": [
+    {
+      "label": "Nom du Routeur*",
+      "type": "INPUT:text",
+      "options": null
+    },
+    {
+      "label": "Nom de domaine*",
+      "type": "INPUT:text",
+      "options": null
+    },
+    {
+      "label": "Type de Routeur*",
+      "type": "SELECT:select-one",
+      "options": [
+        "Sélectionnez une option",
+        "Mikrotik",
+        "pfSense",
+        "Omada"
+      ]
+    },
+    {
+      "label": "Activer l'enregistrement KYC",
+      "type": null,
+      "options": null
+    },
+    {
+      "label": "Logs Système MikroTik",
+      "type": null,
+      "options": null
+    },
+    {
+      "label": "Logs des Sessions/Logs Utilisateurs",
+      "type": null,
+      "options": null
+    },
+    {
+      "label": "N° WhatsApp (Service Client)",
+      "type": "INPUT:tel",
+      "options": null
+    },
+    {
+      "label": "Description",
+      "type": "TEXTAREA:textarea",
+      "options": null
+    }
+  ],
+  "tabs": [],
+  "buttons": [
+    "Agrandir la barre latérale",
+    "Réduire la barre latérale",
+    "Installer l'application",
+    "Fermer",
+    "Déconnexion",
+    "Créer",
+    "Créer & Ajouter un autre",
+    "Annuler",
+    "GCFI Telecom",
+    "Réseau & Routeurs",
+    "Ventes & Tickets",
+    "Gestion",
+    "Support Technique",
+    "Configuration",
+    "Conformité & Sécurité"
+  ]
+}
